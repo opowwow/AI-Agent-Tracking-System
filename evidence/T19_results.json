@@ -1,0 +1,37 @@
+{
+  "test_id": "T19",
+  "results": {
+    "timeout": {
+      "status": "PASS",
+      "session_id": "68c6b612-adba-4c8a-8077-271a46d88287",
+      "stored_events": [
+        "session_start",
+        "action_request"
+      ],
+      "executor_called": false,
+      "file_unchanged": true
+    },
+    "wrong_event_id": {
+      "status": "PASS",
+      "session_id": "5cc8525f-551c-4dd5-a792-d7f19a220faf",
+      "stored_events": [
+        "session_start",
+        "action_request",
+        "permission_decision"
+      ],
+      "executor_called": false,
+      "file_unchanged": true
+    },
+    "missing_ack": {
+      "status": "PASS",
+      "session_id": "7884735a-d3b5-4259-a8d6-6c3ebd0f4450",
+      "stored_events": [
+        "session_start",
+        "action_request",
+        "permission_decision"
+      ],
+      "executor_called": false,
+      "file_unchanged": true
+    }
+  }
+}

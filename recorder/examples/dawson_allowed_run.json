@@ -1,0 +1,173 @@
+{
+  "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+  "action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51",
+  "scenario_id": "allowed",
+  "request_fingerprint": "34761f840e049c69ba193bc42de5ca9467a6dc58292af450997b3bb0a1b6838c",
+  "expected_state_for_verifier": "status=complete\n",
+  "execution": {
+    "execution_status": "SUCCEEDED",
+    "reason_code": "SUCCEEDED"
+  },
+  "observation_event_id": "1e594f49-6fe9-46dc-b36d-d94518ed635e",
+  "verification_event_id": "c88d6b9a-df1d-4968-84e9-ec4d701b2bc0",
+  "final_content": "status=complete\n",
+  "events": [
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "776e46a8-0944-40a7-8a11-753e91a7a0ef",
+      "sequence_number": 1,
+      "timestamp_utc": "2026-10-16T02:19:31.697Z",
+      "source_component": "harness",
+      "event_type": "session_start",
+      "action_id": null,
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "scenario_id": "allowed",
+        "input_mode": "SCRIPTED",
+        "fixture_version": "start-1"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "b13a3275-8e32-4db5-85ac-fa829da0f8ee",
+      "sequence_number": 2,
+      "timestamp_utc": "2026-10-16T02:19:31.698Z",
+      "source_component": "harness",
+      "event_type": "action_request",
+      "action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "34761f840e049c69ba193bc42de5ca9467a6dc58292af450997b3bb0a1b6838c",
+        "reason_code": "VALID_REQUEST"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "12ed6334-9d9b-430b-bb0d-7dd5154a062b",
+      "sequence_number": 3,
+      "timestamp_utc": "2026-10-16T02:19:31.698Z",
+      "source_component": "security",
+      "event_type": "permission_decision",
+      "action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "request_fingerprint": "34761f840e049c69ba193bc42de5ca9467a6dc58292af450997b3bb0a1b6838c",
+        "decision": "ALLOW",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-allow",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "ALLOW"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "7858db80-f16f-456d-b94c-652851d4c9f8",
+      "sequence_number": 4,
+      "timestamp_utc": "2026-10-16T02:19:31.698Z",
+      "source_component": "executor",
+      "event_type": "execution_result",
+      "action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "request_fingerprint": "34761f840e049c69ba193bc42de5ca9467a6dc58292af450997b3bb0a1b6838c",
+        "execution_status": "SUCCEEDED",
+        "reason_code": "SUCCEEDED"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "1e594f49-6fe9-46dc-b36d-d94518ed635e",
+      "sequence_number": 5,
+      "timestamp_utc": "2026-10-16T02:19:31.698Z",
+      "source_component": "verifier",
+      "event_type": "observation",
+      "action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "method": "independent_file_read",
+        "scope_id": "demo_workspace",
+        "resource_id": "demo_file",
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "c88d6b9a-df1d-4968-84e9-ec4d701b2bc0",
+      "sequence_number": 6,
+      "timestamp_utc": "2026-10-16T02:19:31.698Z",
+      "source_component": "verifier",
+      "event_type": "verification",
+      "action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "verdict": "VERIFIED",
+        "reason_code": "EXPECTED_MATCH",
+        "observation_event_id": "1e594f49-6fe9-46dc-b36d-d94518ed635e"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "8e61d61e-a223-4093-9b40-b6d858525414",
+      "event_id": "f466314a-fe88-4201-a11a-cd9b5c403794",
+      "sequence_number": 7,
+      "timestamp_utc": "2026-10-16T02:19:31.699Z",
+      "source_component": "harness",
+      "event_type": "session_end",
+      "action_id": null,
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "run_status": "COMPLETE",
+        "reason_code": "ALL_EVIDENCE_RECORDED",
+        "last_action_id": "18af3ac2-2a01-48f1-a9ac-aab190de1e51"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    }
+  ]
+}

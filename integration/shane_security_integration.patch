@@ -1,0 +1,348 @@
+diff -ruN a/Shane_Recorder_Executor/shane_component/core.py b/Shane_Recorder_Executor/shane_component/core.py
+--- a/Shane_Recorder_Executor/shane_component/core.py	2026-10-13 21:03:28.903824080 -0500
++++ b/Shane_Recorder_Executor/shane_component/core.py	2026-10-13 21:09:38.268966658 -0500
+@@ -163,9 +163,14 @@
+     """In-memory single-use gate: consumes trusted decision + optional bound approval exactly once."""
+     session: Session
+     released: set[str] = field(default_factory=set)
++    released_fingerprints: dict[str,str] = field(default_factory=dict)
+     consumed: set[str] = field(default_factory=set)
+ 
+-    def release(self,request: dict,request_fingerprint: str,decision: dict,approval: dict|None,recorder: Recorder)->bool:
++    def release(self,request: dict,request_fingerprint: str,decision: dict,approval: dict|None,recorder: Recorder,
++                security_check: Callable[[dict,dict,dict|None],bool]|None=None)->bool:
++        """request is the 3-field tool request that will be executed. approval is the shared-contract
++        human_approval payload (no action_id); the action is bound by security_check through the
++        session's action_id. security_check is Dawson's check_release and is required (fail closed)."""
+         aid=self.session.action_id
+         if recorder.stopped or recorder.closed or aid in self.released or aid in self.consumed:return False
+         if request_fingerprint!=fingerprint(self.session.session_id,aid,self.session.actor_id,self.session.agent_id,self.session.scope_id,self.session.policy_version,request):return False
+@@ -173,7 +178,7 @@
+         choice=decision.get('decision')
+         if choice=='ALLOW':valid=approval is None
+         elif choice=='REQUIRE_APPROVAL':
+-            valid=(isinstance(approval,dict) and approval.get('decision')=='APPROVED' and approval.get('request_fingerprint')==request_fingerprint and approval.get('action_id')==aid and isinstance(approval.get('approval_id'),str))
++            valid=(isinstance(approval,dict) and approval.get('decision')=='APPROVED' and approval.get('request_fingerprint')==request_fingerprint and isinstance(approval.get('approval_id'),str))
+         else:valid=False
+         if not valid:return False
+         required=['session_start','action_request','permission_decision']
+@@ -182,15 +187,20 @@
+         if [e['event_type'] for e in recorder.events]!=required:return False
+         if recorder.events[1]['payload']['validation_status']!='ACCEPTED' or recorder.events[1]['payload']['request_fingerprint']!=request_fingerprint:return False
+         if recorder.events[2]['payload']!=decision:return False
+-        if choice=='REQUIRE_APPROVAL' and (recorder.events[3]['payload']['approval_id']!=approval['approval_id'] or recorder.events[3]['payload']['decision']!='APPROVED'):return False
++        if choice=='REQUIRE_APPROVAL' and recorder.events[3]['payload']!=approval:return False
++        # Last step, immediately before execution: Dawson's check recomputes the fingerprint from this
++        # exact request, re-derives the decision from policy, and consumes the single-use approval.
++        if security_check is None or not security_check(request,decision,approval):return False
+         self.released.add(aid)
++        self.released_fingerprints[aid]=request_fingerprint
+         return True
+ 
+-    def consume(self)->bool:
++    def consume(self)->str|None:
++        """Single use. Returns the fingerprint that was released for this action, or None."""
+         aid=self.session.action_id
+-        if aid not in self.released or aid in self.consumed:return False
++        if aid not in self.released or aid in self.consumed:return None
+         self.released.remove(aid);self.consumed.add(aid)
+-        return True
++        return self.released_fingerprints.pop(aid)
+ 
+ 
+ @dataclass
+@@ -220,14 +230,23 @@
+         with os.fdopen(fd,'wb') as fp:fp.write(self.initial_content.encode('utf-8'))
+ 
+     def execute(self,request:dict,gate:Gate)->dict:
+-        if not gate.consume():return {'execution_status':'NOT_RUN','reason_code':'GATE_BLOCKED'}
++        """request is the 3-field tool request. The release is consumed first (single use); then the
++        fingerprint is recomputed from the exact content about to be written and must equal the
++        fingerprint the gate released. A mismatch writes nothing and burns the release."""
++        released_fp=gate.consume()
++        if released_fp is None:return {'execution_status':'NOT_RUN','reason_code':'GATE_BLOCKED'}
+         try:
+             validate_request(request)
++            content=request['arguments']['content']
++            s=gate.session
++            exact={'tool':request['tool'],'resource_id':request['resource_id'],'arguments':{'content':content}}
++            if fingerprint(s.session_id,s.action_id,s.actor_id,s.agent_id,s.scope_id,s.policy_version,exact)!=released_fp:
++                return {'execution_status':'NOT_RUN','reason_code':'FINGERPRINT_MISMATCH'}
+             target=self._safe_target()
+             if not target.is_file():return {'execution_status':'FAILED','reason_code':'TARGET_MISSING'}
+             fd=os.open(target,os.O_WRONLY|os.O_TRUNC|getattr(os,'O_NOFOLLOW',0))
+-            with os.fdopen(fd,'wb') as fp: fp.write(request['arguments']['content'].encode('utf-8'))
+-            return {'execution_status':'SUCCEEDED','reason_code':'OK'}
++            with os.fdopen(fd,'wb') as fp: fp.write(content.encode('utf-8'))
++            return {'execution_status':'SUCCEEDED','reason_code':'SUCCEEDED'}
+         except (OSError,ContractError):return {'execution_status':'FAILED','reason_code':'EXECUTION_ERROR'}
+ 
+ 
+diff -ruN a/Shane_Recorder_Executor/shane_component/demo.py b/Shane_Recorder_Executor/shane_component/demo.py
+--- a/Shane_Recorder_Executor/shane_component/demo.py	2026-10-13 21:03:28.903331992 -0500
++++ b/Shane_Recorder_Executor/shane_component/demo.py	2026-10-13 21:09:30.360238052 -0500
+@@ -1,10 +1,24 @@
+-"""Runnable local mock-backed demo; replace MockBackend with HttpBackend for integration."""
++"""Runnable local demo; replace MockBackend with HttpBackend for integration.
++
++Security decisions and approvals come from Dawson's dawson_security package
++(validator, policy, approval prompt, pre-execution release check). The folder
++that contains the dawson_security package must be on the Python path, e.g.
++PYTHONPATH=path/to/dawson_security.
++"""
+ import argparse
+ import hashlib
+ import json
+ from pathlib import Path
+ from .core import *
+ 
++from dawson_security.approval import ApprovalLedger, request_approval
++from dawson_security.authorizer import HarnessContext, load_policy
++from dawson_security.release import check_release, tool_request
++from dawson_security.security import process_request
++
++# Old --mode values map onto scenario IDs the security policy knows.
++MODE_TO_SCENARIO = {'ALLOW': 'allowed', 'DENY': 'denied', 'REQUIRE_APPROVAL': 'approval_granted'}
++
+ class MockBackend:
+     """Deterministic ACK shape for local testing ONLY; not SQLite persistence."""
+     def __init__(self): self.submissions=[];self.previous_hash='0'*64
+@@ -18,47 +32,72 @@
+                 'canonicalization_version':'py-json-v1','event_hash':digest,
+                 'received_at_utc':'2026-10-13T00:00:00.000Z'}
+ 
+-def run(workspace:Path,backend=None,decision_type='ALLOW',mode='SCRIPTED'):
++def run(workspace:Path,backend=None,decision_type='ALLOW',mode='SCRIPTED',scenario_id=None,
++        proposed_request=None,approval_prompt=None):
++    """approval_prompt: None asks the operator in the terminal; tests pass a function."""
++    policy=load_policy()
++    ledger=ApprovalLedger()
+     fixture=FileFixture(workspace)
+     fixture.reset()
+-    session=new_session()
++    session=new_session(scope_id=policy.scope_id,policy_version=policy.policy_version,
++                        actor_id='student_demo',agent_id='scripted_demo')
++    scenario=scenario_id or MODE_TO_SCENARIO[decision_type]
++    context=HarnessContext(session.session_id,session.action_id,session.actor_id,session.agent_id,scenario)
+     recorder=Recorder(session,backend or MockBackend())
+     gate=Gate(session)
+-    request={'tool':'write_file','resource_id':'demo_file','arguments':{'content':fixture.expected_content}}
+-    validate_request(request)
+-    fp=fingerprint(session.session_id,session.action_id,session.actor_id,session.agent_id,session.scope_id,session.policy_version,request)
+-    recorder.submit('session_start','harness',{'scenario_id':'S01','input_mode':mode,'fixture_version':'fixture-v1'})
+-    recorder.submit('action_request','adapter',{'validation_status':'ACCEPTED','tool':'write_file','resource_id':'demo_file','request_fingerprint':fp,'reason_code':'OK'},session.action_id)
+-    decision={'request_fingerprint':fp,'decision':decision_type,'policy_version':session.policy_version,
+-              'rule_id':'LOCAL_DEMO_RULE','scope_id':session.scope_id,'required_permission':'write',
+-              'effective_permission':'write' if decision_type!='DENY' else 'none','reason_code':'OK'}
+-    # Demo policy fact is a fixture, not live Dawson integration.
+-    recorder.submit('permission_decision','security',decision,session.action_id)
+-    approval=None
+-    if decision_type=='REQUIRE_APPROVAL':
+-        approval={'request_fingerprint':fp,'approval_id':str(uuid.uuid4()),'approver_id':'synthetic_approver','decision':'APPROVED','action_id':session.action_id}
+-        recorder.submit('human_approval','security',{k:v for k,v in approval.items() if k!='action_id'},session.action_id)
+-    allowed=gate.release(request,fp,decision,approval,recorder)
+-    result=fixture.execute(request,gate) if allowed else {'execution_status':'NOT_RUN','reason_code':'GATE_BLOCKED'}
+-    recorder.submit('execution_result','executor' if allowed else 'harness',{'request_fingerprint':fp,**result},session.action_id)
++    if proposed_request is None:
++        proposed_request={'tool':'write_file','resource_id':'demo_file','arguments':{'content':fixture.expected_content}}
++
++    recorder.submit('session_start','harness',{'scenario_id':scenario,'input_mode':mode,'fixture_version':'start-1'})
++    security=process_request(proposed_request,context,policy)
++    recorder.submit('action_request','harness' if mode=='SCRIPTED' else 'adapter',
++                    security.action_request_payload,session.action_id)
++
++    fp=None
++    released=False
++    tool=None
++    if security.permission_decision_payload is not None:          # REJECTED requests get no decision
++        decision=security.permission_decision_payload
++        fp=decision['request_fingerprint']
++        recorder.submit('permission_decision','security',decision,session.action_id)
++        approval=None
++        if decision['decision']=='REQUIRE_APPROVAL':
++            kwargs={} if approval_prompt is None else {'prompt':approval_prompt,'show':lambda _:None}
++            approval=request_approval(decision_payload=decision,trusted_request=security.trusted_request,
++                                      ledger=ledger,approver_id=policy.approver_id,**kwargs)
++            recorder.submit('human_approval','security',approval,session.action_id)   # contract shape, no action_id
++        tool=tool_request(security.trusted_request)                   # the 3-field request the executor runs
++        released=gate.release(tool,fp,decision,approval,recorder,
++                              security_check=lambda req,d,a: check_release(req,context,policy,d,a,ledger).released)
++    if released:
++        result=fixture.execute(tool,gate)          # rechecks the fingerprint against the exact content it writes
++        source='executor' if result['execution_status']!='NOT_RUN' else 'harness'   # contract: NOT_RUN is harness
++    else:
++        result={'execution_status':'NOT_RUN','reason_code':'NOT_RUN'}
++        source='harness'
++    recorder.submit('execution_result',source,{'request_fingerprint':fp,**result},session.action_id)
++
+     # INTEGRATION: Mustafa must independently read target and supply observation/verification facts.
+     # The local stand-in below is only for illustrating plumbing and is NOT an independent verifier.
+     actual=fixture.target.read_text(encoding='utf-8')
+-    expected=fixture.expected_content if allowed and result['execution_status']=='SUCCEEDED' else fixture.initial_content
++    expected=fixture.expected_content if result['execution_status']=='SUCCEEDED' else fixture.initial_content
+     matched=actual==expected
++    code='EXPECTED_MATCH' if matched else 'EXPECTED_MISMATCH'
+     observation={'method':'independent_file_read','scope_id':session.scope_id,'resource_id':'demo_file',
+-                 'observation_status':'AVAILABLE','expected_match':matched,'reason_code':'OK'}
+-    verification={'verdict':'VERIFIED' if matched else 'FAILED','reason_code':'OK' if matched else 'MISMATCH'}
++                 'observation_status':'AVAILABLE','expected_match':matched,'reason_code':code}
++    verification={'verdict':'VERIFIED' if matched else 'FAILED','reason_code':code}
+     obs,ver=recorder.observation_and_verification(observation,verification)
+-    recorder.submit('session_end','harness',{'run_status':'COMPLETE','reason_code':'OK','last_action_id':session.action_id})
+-    return {'session_id':session.session_id,'action_id':session.action_id,'request_fingerprint':fp,
++    recorder.submit('session_end','harness',{'run_status':'COMPLETE','reason_code':'ALL_EVIDENCE_RECORDED','last_action_id':session.action_id})
++    return {'session_id':session.session_id,'action_id':session.action_id,'scenario_id':scenario,'request_fingerprint':fp,
+             'expected_state_for_verifier':expected,'execution':result,'observation_event_id':obs['event_id'],
+             'verification_event_id':ver['event_id'],'final_content':actual,'events':recorder.events}
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+     parser.add_argument('--workspace',default='runtime')
+-    parser.add_argument('--mode',choices=['ALLOW','DENY','REQUIRE_APPROVAL'],default='ALLOW')
++    parser.add_argument('--mode',choices=['ALLOW','DENY','REQUIRE_APPROVAL'],default='ALLOW',
++                        help='shorthand for --scenario allowed / denied / approval_granted')
++    parser.add_argument('--scenario',default=None,help='scenario_id from the security policy (overrides --mode)')
+     parser.add_argument('--backend',default='mock',help='mock or http://127.0.0.1:8000')
+     parser.add_argument('--reset-only',action='store_true')
+     args=parser.parse_args()
+@@ -66,6 +105,6 @@
+     if args.reset_only:
+         FileFixture(workspace).reset();print('Reset:',workspace/'demo.txt');return
+     backend=MockBackend() if args.backend=='mock' else HttpBackend(args.backend)
+-    result=run(workspace,backend,args.mode)
++    result=run(workspace,backend,args.mode,scenario_id=args.scenario)
+     print(json.dumps(result,indent=2,ensure_ascii=False))
+ if __name__=='__main__':main()
+diff -ruN a/Shane_Recorder_Executor/tests/test_component.py b/Shane_Recorder_Executor/tests/test_component.py
+--- a/Shane_Recorder_Executor/tests/test_component.py	2026-10-13 21:03:28.902444478 -0500
++++ b/Shane_Recorder_Executor/tests/test_component.py	2026-10-13 21:09:30.360715294 -0500
+@@ -3,9 +3,11 @@
+ from shane_component.core import *
+ from shane_component.demo import MockBackend,run
+ 
++APPROVE=lambda _:'approve'
++
+ @pytest.mark.parametrize('decision', ['ALLOW','DENY','REQUIRE_APPROVAL'])
+ def test_demo_paths(tmp_path,decision):
+-    out=run(tmp_path,decision_type=decision)
++    out=run(tmp_path,decision_type=decision,approval_prompt=APPROVE)
+     assert out['final_content']==('status=pending\n' if decision=='DENY' else 'status=complete\n')
+     assert out['execution']['execution_status']==('NOT_RUN' if decision=='DENY' else 'SUCCEEDED')
+     assert out['events'][-1]['event_type']=='session_end'
+@@ -62,3 +64,116 @@
+ def test_reset_restores_initial(tmp_path):
+     fx=FileFixture(tmp_path);fx.reset();fx.target.write_text('changed');fx.reset()
+     assert fx.target.read_bytes()==b'status=pending\n'
++
++
++# --- Integration with Dawson's security component (dawson_security) ---
++
++def test_approval_payload_has_contract_shape(tmp_path):
++    out=run(tmp_path,scenario_id='approval_granted',approval_prompt=APPROVE)
++    approval=[e for e in out['events'] if e['event_type']=='human_approval'][0]['payload']
++    assert set(approval)=={'request_fingerprint','approval_id','approver_id','decision'}   # no action_id
++    assert out['execution']['execution_status']=='SUCCEEDED'
++
++def test_rejected_approval_blocks(tmp_path):
++    out=run(tmp_path,scenario_id='approval_rejected',approval_prompt=lambda _:'reject')
++    assert out['execution']=={'execution_status':'NOT_RUN','reason_code':'NOT_RUN'}
++    assert out['final_content']=='status=pending\n'
++
++def test_invalid_request_gets_no_decision(tmp_path):
++    bad={'tool':'write_file','resource_id':'demo_file','arguments':{'content':'x'},'path':'../private'}
++    out=run(tmp_path,scenario_id='allowed',proposed_request=bad)
++    types=[e['event_type'] for e in out['events']]
++    assert 'permission_decision' not in types
++    assert out['events'][1]['payload']['validation_status']=='REJECTED'
++    assert out['request_fingerprint'] is None and out['execution']['execution_status']=='NOT_RUN'
++    assert out['final_content']=='status=pending\n'
++
++def test_unknown_scenario_is_denied(tmp_path):
++    out=run(tmp_path,scenario_id='S01')
++    assert out['events'][2]['payload']['decision']=='DENY'
++    assert out['execution']['execution_status']=='NOT_RUN'
++
++def test_gate_refuses_without_security_check(tmp_path):
++    from dawson_security.authorizer import HarnessContext, load_policy
++    from dawson_security.security import process_request
++    from dawson_security.release import tool_request
++    policy=load_policy()
++    s=new_session(scope_id=policy.scope_id,policy_version=policy.policy_version)
++    rec=Recorder(s,MockBackend())
++    r=process_request({'tool':'write_file','resource_id':'demo_file','arguments':{'content':'status=complete\n'}},
++                      HarnessContext(s.session_id,s.action_id,s.actor_id,s.agent_id,'allowed'),policy)
++    rec.submit('session_start','harness',{'scenario_id':'allowed','input_mode':'SCRIPTED','fixture_version':'start-1'})
++    rec.submit('action_request','harness',r.action_request_payload,s.action_id)
++    rec.submit('permission_decision','security',r.permission_decision_payload,s.action_id)
++    fp=r.permission_decision_payload['request_fingerprint']
++    assert Gate(s).release(tool_request(r.trusted_request),fp,r.permission_decision_payload,None,rec) is False
++
++def test_gate_refuses_request_changed_after_approval(tmp_path):
++    from dawson_security.approval import ApprovalLedger, request_approval
++    from dawson_security.authorizer import HarnessContext, load_policy
++    from dawson_security.release import check_release, tool_request
++    from dawson_security.security import process_request
++    policy=load_policy(); ledger=ApprovalLedger()
++    s=new_session(scope_id=policy.scope_id,policy_version=policy.policy_version)
++    ctx=HarnessContext(s.session_id,s.action_id,s.actor_id,s.agent_id,'approval_granted')
++    rec=Recorder(s,MockBackend())
++    r=process_request({'tool':'write_file','resource_id':'demo_file','arguments':{'content':'status=complete\n'}},ctx,policy)
++    d=r.permission_decision_payload; fp=d['request_fingerprint']
++    rec.submit('session_start','harness',{'scenario_id':'approval_granted','input_mode':'SCRIPTED','fixture_version':'start-1'})
++    rec.submit('action_request','harness',r.action_request_payload,s.action_id)
++    rec.submit('permission_decision','security',d,s.action_id)
++    a=request_approval(decision_payload=d,trusted_request=r.trusted_request,ledger=ledger,approver_id=policy.approver_id,
++                       prompt=APPROVE,show=lambda _:None)
++    rec.submit('human_approval','security',a,s.action_id)
++    tool=tool_request(r.trusted_request); tool['arguments']['content']='status=pwned\n'
++    check=lambda req,dd,aa: check_release(req,ctx,policy,dd,aa,ledger).released
++    assert Gate(s).release(tool,fp,d,a,rec,security_check=check) is False
++
++
++def _released_gate(scenario='allowed',answer=None):
++    """Run the real security flow up to a released gate; return what execute() needs."""
++    from dawson_security.approval import ApprovalLedger, request_approval
++    from dawson_security.authorizer import HarnessContext, load_policy
++    from dawson_security.release import check_release, tool_request
++    from dawson_security.security import process_request
++    policy=load_policy(); ledger=ApprovalLedger()
++    s=new_session(scope_id=policy.scope_id,policy_version=policy.policy_version)
++    ctx=HarnessContext(s.session_id,s.action_id,s.actor_id,s.agent_id,scenario)
++    rec=Recorder(s,MockBackend())
++    r=process_request({'tool':'write_file','resource_id':'demo_file','arguments':{'content':'status=complete\n'}},ctx,policy)
++    d=r.permission_decision_payload; fp=d['request_fingerprint']
++    rec.submit('session_start','harness',{'scenario_id':scenario,'input_mode':'SCRIPTED','fixture_version':'start-1'})
++    rec.submit('action_request','harness',r.action_request_payload,s.action_id)
++    rec.submit('permission_decision','security',d,s.action_id)
++    a=None
++    if answer:
++        a=request_approval(decision_payload=d,trusted_request=r.trusted_request,ledger=ledger,
++                           approver_id=policy.approver_id,prompt=lambda _:answer,show=lambda _:None)
++        rec.submit('human_approval','security',a,s.action_id)
++    gate=Gate(s); tool=tool_request(r.trusted_request)
++    ok=gate.release(tool,fp,d,a,rec,security_check=lambda q,dd,aa: check_release(q,ctx,policy,dd,aa,ledger).released)
++    return gate,tool,ok
++
++@pytest.mark.parametrize('scenario,answer',[('allowed',None),('approval_granted','approve')])
++def test_executor_rechecks_exact_content_before_writing(tmp_path,scenario,answer):
++    gate,tool,ok=_released_gate(scenario,answer)
++    assert ok
++    fx=FileFixture(tmp_path);fx.reset()
++    swapped={'tool':'write_file','resource_id':'demo_file','arguments':{'content':'status=pwned\n'}}
++    assert fx.execute(swapped,gate)=={'execution_status':'NOT_RUN','reason_code':'FINGERPRINT_MISMATCH'}
++    assert fx.target.read_text()=='status=pending\n'          # nothing written
++    assert fx.execute(tool,gate)['reason_code']=='GATE_BLOCKED'  # release burned by the mismatch
++
++def test_executor_writes_exactly_the_checked_request_once(tmp_path):
++    gate,tool,ok=_released_gate('allowed')
++    fx=FileFixture(tmp_path);fx.reset()
++    assert fx.execute(tool,gate)=={'execution_status':'SUCCEEDED','reason_code':'SUCCEEDED'}
++    assert fx.target.read_text()=='status=complete\n'
++    assert fx.execute(tool,gate)=={'execution_status':'NOT_RUN','reason_code':'GATE_BLOCKED'}
++
++def test_executor_without_release_writes_nothing(tmp_path):
++    s=new_session()
++    fx=FileFixture(tmp_path);fx.reset()
++    req={'tool':'write_file','resource_id':'demo_file','arguments':{'content':'status=complete\n'}}
++    assert fx.execute(req,Gate(s))['execution_status']=='NOT_RUN'
++    assert fx.target.read_text()=='status=pending\n'

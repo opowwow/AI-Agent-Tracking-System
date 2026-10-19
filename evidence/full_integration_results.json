@@ -1,0 +1,74 @@
+{
+  "run_time_utc": "2026-10-18T21:21:23.137475+00:00",
+  "backend_url": "http://127.0.0.1:8000",
+  "input_mode": "SCRIPTED",
+  "observation_method": "Independent flight_verifier.observe (real file read)",
+  "results": [
+    {
+      "scenario": "allowed",
+      "status": "PASS",
+      "errors": [],
+      "session_id": "d8b78609-6c90-4ca7-a96a-cb76120ba76f",
+      "decision": "ALLOW",
+      "execution": "SUCCEEDED",
+      "verifier": "VERIFIED",
+      "integrity": "VALID",
+      "saved_events": 7
+    },
+    {
+      "scenario": "denied",
+      "status": "PASS",
+      "errors": [],
+      "session_id": "02669727-0275-46da-9db6-6bb78641e6c6",
+      "decision": "DENY",
+      "execution": "NOT_RUN",
+      "verifier": "VERIFIED",
+      "integrity": "VALID",
+      "saved_events": 7
+    },
+    {
+      "scenario": "approval_granted",
+      "status": "PASS",
+      "errors": [],
+      "session_id": "937bb8ef-bec0-482b-b4c6-594ac44cc786",
+      "decision": "REQUIRE_APPROVAL",
+      "execution": "SUCCEEDED",
+      "verifier": "VERIFIED",
+      "integrity": "VALID",
+      "saved_events": 8
+    },
+    {
+      "scenario": "approval_rejected",
+      "status": "PASS",
+      "errors": [],
+      "session_id": "8676fd59-7b53-4d6e-8a8e-51ed401b7c44",
+      "decision": "REQUIRE_APPROVAL",
+      "execution": "NOT_RUN",
+      "verifier": "VERIFIED",
+      "integrity": "VALID",
+      "saved_events": 8
+    },
+    {
+      "scenario": "invalid_request",
+      "status": "PASS",
+      "errors": [],
+      "session_id": "e55bede7-fe4e-4cf5-bdff-d0a6a6a3b6c3",
+      "decision": null,
+      "execution": "NOT_RUN",
+      "verifier": "VERIFIED",
+      "integrity": "VALID",
+      "saved_events": 6
+    },
+    {
+      "scenario": "unknown_scenario",
+      "status": "PASS",
+      "errors": [],
+      "session_id": "fb6af4e6-5f1f-4396-9757-1537081d36ae",
+      "decision": "DENY",
+      "execution": "NOT_RUN",
+      "verifier": "VERIFIED",
+      "integrity": "VALID",
+      "saved_events": 7
+    }
+  ]
+}
