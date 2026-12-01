@@ -1,0 +1,77 @@
+{
+  "note": "Generated from the component code. Approval IDs fixed to the contract example values.",
+  "fixtures": {
+    "approval_granted": {
+      "operator_answer": "approve",
+      "action_id": "8bfc4ecd-a4ab-54d9-a7ec-687cd396a3b8",
+      "human_approval_payload": {
+        "request_fingerprint": "9897e9344961600856a384451a045f2ac250c4be6848f48c5c719f7fca92d9e8",
+        "approval_id": "b995a27b-6a2f-50f5-85ed-73684b178aef",
+        "approver_id": "operator_demo",
+        "decision": "APPROVED"
+      },
+      "gate_consume_attempts_in_order": [
+        {
+          "attempt": "wrong action_id",
+          "action_id": "00000000-0000-4000-8000-000000000001",
+          "request_fingerprint": "9897e9344961600856a384451a045f2ac250c4be6848f48c5c719f7fca92d9e8",
+          "released": false
+        },
+        {
+          "attempt": "request changed after approval",
+          "action_id": "8bfc4ecd-a4ab-54d9-a7ec-687cd396a3b8",
+          "request_fingerprint": "218c4cc610a7f79259f926c75455f173f4c1bc08ffccd833666c98d7349ac873",
+          "released": false
+        },
+        {
+          "attempt": "first matching consume",
+          "action_id": "8bfc4ecd-a4ab-54d9-a7ec-687cd396a3b8",
+          "request_fingerprint": "9897e9344961600856a384451a045f2ac250c4be6848f48c5c719f7fca92d9e8",
+          "released": true
+        },
+        {
+          "attempt": "second matching consume (reuse)",
+          "action_id": "8bfc4ecd-a4ab-54d9-a7ec-687cd396a3b8",
+          "request_fingerprint": "9897e9344961600856a384451a045f2ac250c4be6848f48c5c719f7fca92d9e8",
+          "released": false
+        }
+      ]
+    },
+    "approval_rejected": {
+      "operator_answer": "reject",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "human_approval_payload": {
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "approval_id": "f10a922e-e66b-50eb-b829-3d1938b2d551",
+        "approver_id": "operator_demo",
+        "decision": "REJECTED"
+      },
+      "gate_consume_attempts_in_order": [
+        {
+          "attempt": "wrong action_id",
+          "action_id": "00000000-0000-4000-8000-000000000001",
+          "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+          "released": false
+        },
+        {
+          "attempt": "request changed after approval",
+          "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+          "request_fingerprint": "f144dadaf013c5dc1faf9d39653f873ae0210f0fa03ddf59d01c1610359ef21f",
+          "released": false
+        },
+        {
+          "attempt": "first matching consume",
+          "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+          "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+          "released": false
+        },
+        {
+          "attempt": "second matching consume (reuse)",
+          "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+          "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+          "released": false
+        }
+      ]
+    }
+  }
+}

@@ -81,4 +81,62 @@ describe('EventTimeline Component', () => {
     fireEvent.click(retryBtn);
     expect(onRefreshMock).toHaveBeenCalled();
   });
+
+  it('warns that a COMPLETE closure can still be missing action evidence', () => {
+    render(<EventTimeline {...defaultProps} />);
+    expect(screen.getByRole('status')).toHaveTextContent(/COMPLETE, but evidence is missing/);
+    expect(screen.getByRole('status')).toHaveTextContent(/observation, verification/);
+  });
+
+  it('does not infer that a session without closure is still running', () => {
+    render(<EventTimeline {...defaultProps}
+      session={{ ...mockSessionItem1, closure_present: false, run_status: null }}
+      events={mockTraceEvents.filter((event) => event.submission.event_type !== 'session_end')}
+    />);
+    expect(screen.getByRole('status')).toHaveTextContent(/No session_end recorded/);
+    expect(screen.getByRole('status')).toHaveTextContent(/final state is unknown/);
+  });
+
+  it('shows run failure and verifier failure as separate findings', () => {
+    const verification = {
+      ...mockTraceEvents[2],
+      submission: {
+        ...mockTraceEvents[2].submission,
+        event_id: '13e43853-d3ac-47ca-ab50-76b39f7df207',
+        event_type: 'verification' as const,
+        payload: { verdict: 'FAILED' },
+      },
+    };
+    render(<EventTimeline {...defaultProps}
+      session={{ ...mockSessionItem1, run_status: 'FAILED' }}
+      events={[...mockTraceEvents, verification]}
+    />);
+    expect(screen.getByRole('status')).toHaveTextContent(/run status: FAILED/);
+    expect(screen.getByRole('status')).toHaveTextContent(/Verification verdict: FAILED/);
+  });
+
+  it('shows INCOMPLETE with UNKNOWN verification without presenting the result as success', () => {
+    const verification = {
+      ...mockTraceEvents[2],
+      submission: {
+        ...mockTraceEvents[2].submission,
+        event_id: '13e43853-d3ac-47ca-ab50-76b39f7df207',
+        event_type: 'verification' as const,
+        payload: { verdict: 'UNKNOWN' as const },
+      },
+    };
+    render(<EventTimeline {...defaultProps}
+      session={{ ...mockSessionItem1, run_status: 'INCOMPLETE' }}
+      events={[...mockTraceEvents, verification]}
+    />);
+    expect(screen.getByRole('status')).toHaveTextContent(/run status: INCOMPLETE/);
+    expect(screen.getByRole('status')).toHaveTextContent(/Verification verdict: UNKNOWN/);
+  });
+
+  it('warns when a closed session has no events available for inspection', () => {
+    render(<EventTimeline {...defaultProps} events={[]} />);
+    expect(screen.getByText('No Events Recorded')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/session_end event is missing/);
+    expect(screen.getByRole('status')).toHaveTextContent(/evidence is missing/);
+  });
 });

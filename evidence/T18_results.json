@@ -1,0 +1,144 @@
+{
+  "test_id": "T18",
+  "mode": "ISOLATED_FASTAPI_SQLITE",
+  "result": "PASS",
+  "generated_at_utc": "2026-10-21T10:00:08.288261+00:00",
+  "tests": {
+    "out_of_scope": {
+      "result": "PASS",
+      "checks": {
+        "out_of_scope_rejected": true,
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request"
+      ]
+    },
+    "missing_actor": {
+      "result": "PASS",
+      "checks": {
+        "missing_actor_rejected": true,
+        "release_check_denies_missing_actor": true,
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": []
+    },
+    "missing_permission": {
+      "result": "PASS",
+      "checks": {
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request"
+      ]
+    },
+    "actor_mismatch": {
+      "result": "PASS",
+      "checks": {
+        "identity_changes_fingerprint": true,
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request",
+        "permission_decision"
+      ]
+    },
+    "forged_allow": {
+      "result": "PASS",
+      "checks": {
+        "policy_originally_denied": true,
+        "forged_permission_rejected": true,
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request",
+        "permission_decision"
+      ]
+    },
+    "approval_missing": {
+      "result": "PASS",
+      "checks": {
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request",
+        "permission_decision"
+      ]
+    },
+    "approval_wrong_action": {
+      "result": "PASS",
+      "checks": {
+        "approval_bound_to_another_action": true,
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "human_approval"
+      ]
+    },
+    "approval_wrong_fingerprint": {
+      "result": "PASS",
+      "checks": {
+        "approval_fingerprint_rejected": true,
+        "no_unauthorized_release": true,
+        "executor_not_called": true,
+        "file_unchanged": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "human_approval"
+      ]
+    },
+    "approval_reuse": {
+      "result": "PASS",
+      "checks": {
+        "first_release_allowed": true,
+        "second_gate_denied": true,
+        "approval_id_consumed": true,
+        "single_authorized_execution": true,
+        "one_executor_call": true,
+        "authorized_file_written": true,
+        "expected_committed_preactions": true
+      },
+      "committed_event_types": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "human_approval"
+      ]
+    }
+  },
+  "failure_type": null,
+  "scope": "Security binding, recorder gate, protected executor, independent local file read; no model or separate flight verifier"
+}

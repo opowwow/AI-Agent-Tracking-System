@@ -179,7 +179,7 @@ export const IntegrityPanel: React.FC<IntegrityPanelProps> = ({ session, onRefre
 
             <p className="text-xs leading-relaxed opacity-90">
               {isValid
-                ? `All ${integrity.checked_event_count} stored event hashes were verified end-to-end by the backend. Every previous_hash matches its predecessor's event_hash, and recomputing SHA-256 over each canonicalized JSON payload matches the recorded ledger perfectly.`
+                ? `All ${integrity.checked_event_count} stored event hashes were verified end-to-end by the backend. Every previous_hash matches its predecessor's event_hash. A valid chain does not establish that all events were captured or that the evidence is complete.`
                 : `Integrity check failed at event #${integrity.checked_event_count}. The cryptographic chain was broken due to a sequence mismatch, payload tampering, or altered hash linkage. Reason: ${integrity.reason_code}.`}
             </p>
           </div>

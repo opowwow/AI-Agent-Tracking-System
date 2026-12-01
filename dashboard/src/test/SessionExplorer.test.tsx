@@ -86,4 +86,12 @@ describe('SessionExplorer Component', () => {
     expect(screen.getByText('S01')).toBeInTheDocument();
     expect(screen.queryByText('S02-Interactive')).not.toBeInTheDocument();
   });
+
+  it('labels a session without closure without claiming it is active', () => {
+    render(<SessionExplorer {...defaultProps} />);
+    expect(screen.getByText('NO CLOSURE')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'OPEN' }));
+    expect(screen.getByText('S02-Interactive')).toBeInTheDocument();
+    expect(screen.queryByText('S01')).not.toBeInTheDocument();
+  });
 });

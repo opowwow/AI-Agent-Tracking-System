@@ -28,7 +28,7 @@ export const SessionExplorer: React.FC<SessionExplorerProps> = ({
   onRefresh,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'ALL' | 'COMPLETE' | 'ACTIVE' | 'FAILED'>('ALL');
+  const [filterMode, setFilterMode] = useState<'ALL' | 'COMPLETE' | 'OPEN' | 'FAILED'>('ALL');
 
   // Filter & Search logic
   const filteredSessions = sessions.filter((session) => {
@@ -40,7 +40,7 @@ export const SessionExplorer: React.FC<SessionExplorerProps> = ({
     if (!matchesSearch) return false;
 
     if (filterMode === 'COMPLETE') return session.run_status === 'COMPLETE';
-    if (filterMode === 'ACTIVE') return !session.closure_present;
+    if (filterMode === 'OPEN') return !session.closure_present;
     if (filterMode === 'FAILED') return session.run_status === 'FAILED';
 
     return true;
@@ -64,7 +64,7 @@ export const SessionExplorer: React.FC<SessionExplorerProps> = ({
         <div className="flex items-center space-x-2">
           {/* Quick Filter Buttons */}
           <div className="flex items-center rounded-lg bg-cyber-950 p-1 border border-cyber-700 text-xs font-mono">
-            {(['ALL', 'COMPLETE', 'ACTIVE', 'FAILED'] as const).map((mode) => (
+            {(['ALL', 'COMPLETE', 'OPEN', 'FAILED'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
@@ -159,8 +159,18 @@ export const SessionExplorer: React.FC<SessionExplorerProps> = ({
             return (
               <div
                 key={session.session_id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Select session ${session.scenario_id},
+                ${session.session_id}`}
                 onClick={() => onSelectSession(session)}
-                className={`p-4 rounded-xl cyber-card cursor-pointer flex flex-col justify-between ${
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === '') {
+                    event.preventDefault();
+                    onSelectSession(session);
+                  }
+                }}
+                className={`p-4 rounded-xl cyber-card cursor-pointer flex flex-col justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
                   isSelected ? 'cyber-card-active' : ''
                 }`}
               >

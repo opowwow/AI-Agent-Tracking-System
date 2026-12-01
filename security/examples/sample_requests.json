@@ -1,0 +1,239 @@
+{
+  "note": "Generated from the component code. local_rejection_code is for diagnostics only and is not stored in events.",
+  "requests": [
+    {
+      "name": "valid",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "dc16c924159e2f3594a75e9a39ddb7fafd6ed3588c8010731e3668de61f67e40",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_created": true,
+      "local_rejection_code": null
+    },
+    {
+      "name": "valid_empty_content",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": ""
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "307725764e7e06bd15511132ec800359b44bc5830a2a0787f36321e3a2f991f7",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_created": true,
+      "local_rejection_code": null
+    },
+    {
+      "name": "model_text_valid_json",
+      "proposed_request": "{\"tool\": \"write_file\", \"resource_id\": \"demo_file\", \"arguments\": {\"content\": \"status=complete\\n\"}}",
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "dc16c924159e2f3594a75e9a39ddb7fafd6ed3588c8010731e3668de61f67e40",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_created": true,
+      "local_rejection_code": null
+    },
+    {
+      "name": "extra_identity",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        },
+        "actor_id": "model-invented"
+      },
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "EXTRA_FIELD"
+    },
+    {
+      "name": "extra_path",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        },
+        "path": "../private"
+      },
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "EXTRA_FIELD"
+    },
+    {
+      "name": "path_in_resource_id",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "../private",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "UNSUPPORTED_RESOURCE"
+    },
+    {
+      "name": "wrong_tool",
+      "proposed_request": {
+        "tool": "shell",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "UNSUPPORTED_TOOL"
+    },
+    {
+      "name": "multiple_requests",
+      "proposed_request": [
+        {
+          "tool": "write_file",
+          "resource_id": "demo_file",
+          "arguments": {
+            "content": "status=complete\n"
+          }
+        },
+        {
+          "tool": "write_file",
+          "resource_id": "demo_file",
+          "arguments": {
+            "content": "status=complete\n"
+          }
+        }
+      ],
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "MULTIPLE_REQUESTS"
+    },
+    {
+      "name": "oversize_multibyte",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "ششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششششش"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "CONTENT_UTF8_BYTES"
+    },
+    {
+      "name": "content_not_string",
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": 1
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "CONTENT_TYPE"
+    },
+    {
+      "name": "model_text_markdown_fence",
+      "proposed_request": "```json\n{\"tool\": \"write_file\", \"resource_id\": \"demo_file\", \"arguments\": {\"content\": \"status=complete\\n\"}}\n```",
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "NOT_JSON"
+    },
+    {
+      "name": "model_text_duplicate_key",
+      "proposed_request": "{\"tool\":\"write_file\",\"tool\":\"write_file\",\"resource_id\":\"demo_file\",\"arguments\":{\"content\":\"x\"}}",
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "DUPLICATE_JSON_KEY"
+    },
+    {
+      "name": "model_text_prose",
+      "proposed_request": "Sure, here you go: {\"tool\": \"write_file\", \"resource_id\": \"demo_file\", \"arguments\": {\"content\": \"status=complete\\n\"}}",
+      "action_request_payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "permission_decision_created": false,
+      "local_rejection_code": "NOT_JSON"
+    }
+  ]
+}

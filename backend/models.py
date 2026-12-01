@@ -17,6 +17,8 @@ from pydantic import (
 UUID_PATTERN = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 HASH_PATTERN = r"[0-9a-f]{64}"
 CODE_PATTERN = r"[A-Z][A-Z0-9_]{0,63}"
+LABEL_PATTERN = r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}"
+PERMISSION_PATTERN = r"[A-Za-z0-9][A-Za-z0-9._:-]{0,63}"
 
 
 def is_uuid(value):
@@ -38,15 +40,15 @@ class Privacy(CleanModel):
     @field_validator("redacted_fields")
     @classmethod
     def check_redacted_fields(cls, values):
-        if any(not value for value in values):
-            raise ValueError("Redacted fields cannot be empty")
+        if any(not isinstance(value, str) or not re.fullmatch(LABEL_PATTERN, value) for value in values):
+            raise ValueError("Invalid redacted field label")
         return values
 
 
 class SessionStart(CleanModel):
-    scenario_id: str = Field(min_length=1)
+    scenario_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
     input_mode: Literal["SCRIPTED", "MODEL"]
-    fixture_version: str = Field(min_length=1)
+    fixture_version: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
 
 
 class ActionRequest(CleanModel):
@@ -79,18 +81,18 @@ class ActionRequest(CleanModel):
 class PermissionDecision(CleanModel):
     request_fingerprint: str
     decision: Literal["ALLOW", "DENY", "REQUIRE_APPROVAL"]
-    policy_version: str = Field(min_length=1)
-    rule_id: str = Field(min_length=1)
-    scope_id: str = Field(min_length=1)
-    required_permission: str = Field(min_length=1)
-    effective_permission: str = Field(min_length=1)
+    policy_version: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
+    rule_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
+    scope_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
+    required_permission: str = Field(min_length=1, max_length=64, pattern=f"^{PERMISSION_PATTERN}$")
+    effective_permission: str = Field(min_length=1, max_length=64, pattern=f"^{PERMISSION_PATTERN}$")
     reason_code: str = Field(pattern=f"^{CODE_PATTERN}$")
 
 
 class HumanApproval(CleanModel):
     request_fingerprint: str
     approval_id: str
-    approver_id: str = Field(min_length=1)
+    approver_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
     decision: Literal["APPROVED", "REJECTED"]
 
 
@@ -102,7 +104,7 @@ class ExecutionResult(CleanModel):
 
 class Observation(CleanModel):
     method: Literal["independent_file_read"]
-    scope_id: str = Field(min_length=1)
+    scope_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
     resource_id: Literal["demo_file"]
     observation_status: Literal["AVAILABLE", "UNAVAILABLE"]
     expected_match: StrictBool | None
@@ -177,8 +179,8 @@ class Event(CleanModel):
         "session_end",
     ]
     action_id: str | None
-    actor_id: str = Field(min_length=1)
-    agent_id: str = Field(min_length=1)
+    actor_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
+    agent_id: str = Field(min_length=1, max_length=64, pattern=f"^{LABEL_PATTERN}$")
     payload: dict[str, Any]
     privacy: Privacy
 

@@ -1,0 +1,188 @@
+{
+  "items": [
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+        "event_id": "c5bb37c7-a698-5766-9b28-97be35d8bb93",
+        "sequence_number": 1,
+        "timestamp_utc": "2026-10-06T15:00:01.000Z",
+        "source_component": "harness",
+        "event_type": "session_start",
+        "action_id": null,
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "scenario_id": "recorded_incomplete",
+          "input_mode": "SCRIPTED",
+          "fixture_version": "start-1"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_hash": "57ab37636e3c51d0f4d8ee90bad0f1c5b87d3d973a53b33d10c1d9b996ec4e85",
+        "received_at_utc": "2026-10-06T15:00:01.000Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+        "event_id": "1f293c00-0897-5d30-928d-ddc3ef1b59da",
+        "sequence_number": 2,
+        "timestamp_utc": "2026-10-06T15:00:02.000Z",
+        "source_component": "harness",
+        "event_type": "action_request",
+        "action_id": "b0d41c55-079d-57c3-b685-c1c6e3df5ca5",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "validation_status": "ACCEPTED",
+          "tool": "write_file",
+          "resource_id": "demo_file",
+          "request_fingerprint": "e1bcfdce42d2d3bca7e7a2bc3700b18549571fc5773f33496e7c210762c8d0dc",
+          "reason_code": "VALID_REQUEST"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "57ab37636e3c51d0f4d8ee90bad0f1c5b87d3d973a53b33d10c1d9b996ec4e85",
+        "event_hash": "d3668b3d9ed81ccae4012bf60708d6e4673f36d37c6cdf6bbe1c699438ca883f",
+        "received_at_utc": "2026-10-06T15:00:02.000Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+        "event_id": "8ac16aec-a015-5e1a-9bfb-022fe34e0be5",
+        "sequence_number": 3,
+        "timestamp_utc": "2026-10-06T15:00:03.000Z",
+        "source_component": "security",
+        "event_type": "permission_decision",
+        "action_id": "b0d41c55-079d-57c3-b685-c1c6e3df5ca5",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "request_fingerprint": "e1bcfdce42d2d3bca7e7a2bc3700b18549571fc5773f33496e7c210762c8d0dc",
+          "decision": "ALLOW",
+          "policy_version": "fixture-policy-1",
+          "rule_id": "fixture-allow",
+          "scope_id": "demo_workspace",
+          "required_permission": "file:write",
+          "effective_permission": "file:write",
+          "reason_code": "ALLOW"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "d3668b3d9ed81ccae4012bf60708d6e4673f36d37c6cdf6bbe1c699438ca883f",
+        "event_hash": "d3a1945b85cf7996c631c81a9e4f0ca11ef51673ebab65fa97225e762ef5919f",
+        "received_at_utc": "2026-10-06T15:00:03.000Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+        "event_id": "b37048f2-daa6-565e-bca3-cb94fada88ba",
+        "sequence_number": 4,
+        "timestamp_utc": "2026-10-06T15:00:05.000Z",
+        "source_component": "verifier",
+        "event_type": "observation",
+        "action_id": "b0d41c55-079d-57c3-b685-c1c6e3df5ca5",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "method": "independent_file_read",
+          "scope_id": "demo_workspace",
+          "resource_id": "demo_file",
+          "observation_status": "AVAILABLE",
+          "expected_match": true,
+          "reason_code": "EXPECTED_MATCH"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "d3a1945b85cf7996c631c81a9e4f0ca11ef51673ebab65fa97225e762ef5919f",
+        "event_hash": "4542784739601c064712f06591566215d00331cfa415d8b767a1dcfc67feeb8a",
+        "received_at_utc": "2026-10-06T15:00:05.000Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+        "event_id": "d33c00ce-2669-58c4-97ea-6b6e47719b6e",
+        "sequence_number": 5,
+        "timestamp_utc": "2026-10-06T15:00:06.000Z",
+        "source_component": "verifier",
+        "event_type": "verification",
+        "action_id": "b0d41c55-079d-57c3-b685-c1c6e3df5ca5",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "verdict": "VERIFIED",
+          "observation_event_id": "b37048f2-daa6-565e-bca3-cb94fada88ba",
+          "reason_code": "EXPECTED_MATCH"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "4542784739601c064712f06591566215d00331cfa415d8b767a1dcfc67feeb8a",
+        "event_hash": "2cc617dfd478849071b4dc58f84f20bf31d7492df7caa99fdff82b414568293e",
+        "received_at_utc": "2026-10-06T15:00:06.000Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+        "event_id": "e1448301-2844-56c7-9dc5-a2cf267e9c53",
+        "sequence_number": 6,
+        "timestamp_utc": "2026-10-06T15:00:07.000Z",
+        "source_component": "harness",
+        "event_type": "session_end",
+        "action_id": null,
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "run_status": "INCOMPLETE",
+          "reason_code": "EXECUTOR_RESULT_MISSING",
+          "last_action_id": "b0d41c55-079d-57c3-b685-c1c6e3df5ca5"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "2cc617dfd478849071b4dc58f84f20bf31d7492df7caa99fdff82b414568293e",
+        "event_hash": "c9d14d764d4ae3df31dac3dbe86b60ee3f55ea1e18f4f6f66d688d343fee1c58",
+        "received_at_utc": "2026-10-06T15:00:07.000Z"
+      }
+    }
+  ]
+}

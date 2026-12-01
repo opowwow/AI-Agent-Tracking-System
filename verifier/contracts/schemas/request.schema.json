@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "request schema json",
+  "description": "One proposed request only. The mandatory profile checker also enforces at most 4096 UTF-8 bytes. No identity or authority can come from this object.",
+  "type": "object",
+  "properties": {
+    "tool": {
+      "const": "write_file"
+    },
+    "resource_id": {
+      "const": "demo_file"
+    },
+    "arguments": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "tool",
+    "resource_id",
+    "arguments"
+  ],
+  "additionalProperties": false
+}

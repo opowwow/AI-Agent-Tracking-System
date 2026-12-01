@@ -1,0 +1,31 @@
+{
+  "test_id": "T16",
+  "result": "PASS",
+  "timestamp_utc": "2026-10-21T10:00:06.718791+00:00",
+  "checks": {
+    "baseline_valid": true,
+    "content_modified": true,
+    "middle_deleted": true,
+    "middle_inserted": true,
+    "middle_reordered": true,
+    "tail_deleted_unadjusted": true,
+    "tail_pruned_with_session_rewrite": true,
+    "privileged_whole_chain_rewrite": true
+  },
+  "observed_integrity": {
+    "content_modified": "INVALID",
+    "middle_deleted": "INVALID",
+    "middle_inserted": "INVALID",
+    "middle_reordered": "INVALID",
+    "tail_deleted_unadjusted": "INVALID",
+    "tail_pruned_with_session_rewrite": "VALID",
+    "privileged_whole_chain_rewrite": "VALID"
+  },
+  "failure_type": null,
+  "scope": "disposable database copies; seeded scripted session",
+  "limits": [
+    "A coherently removed tail with updated session metadata can remain VALID but without closure.",
+    "A privileged whole-chain rewrite with recomputed hashes can remain VALID.",
+    "VALID does not establish original truth or complete capture."
+  ]
+}

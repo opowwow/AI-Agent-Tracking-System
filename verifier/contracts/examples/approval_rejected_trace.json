@@ -1,0 +1,187 @@
+{
+  "synthetic_fixture": true,
+  "events": [
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "26a63601-d2be-5ca3-ae04-0a3cf565aa09",
+      "sequence_number": 1,
+      "timestamp_utc": "2026-10-06T15:00:01.000Z",
+      "source_component": "harness",
+      "event_type": "session_start",
+      "action_id": null,
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "scenario_id": "approval_rejected",
+        "input_mode": "SCRIPTED",
+        "fixture_version": "start-1"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "d62a9db4-c9b5-5d01-8636-e7626666c759",
+      "sequence_number": 2,
+      "timestamp_utc": "2026-10-06T15:00:02.000Z",
+      "source_component": "harness",
+      "event_type": "action_request",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "reason_code": "VALID_REQUEST"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "9dea2980-c906-51dc-af22-7c80b38fdb84",
+      "sequence_number": 3,
+      "timestamp_utc": "2026-10-06T15:00:03.000Z",
+      "source_component": "security",
+      "event_type": "permission_decision",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "decision": "REQUIRE_APPROVAL",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-require_approval",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "REQUIRE_APPROVAL"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "3e32649c-8669-503e-b03f-6e43d3e3abbb",
+      "sequence_number": 4,
+      "timestamp_utc": "2026-10-06T15:00:04.000Z",
+      "source_component": "security",
+      "event_type": "human_approval",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "approval_id": "f10a922e-e66b-50eb-b829-3d1938b2d551",
+        "approver_id": "operator_demo",
+        "decision": "REJECTED"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "2811fc6f-50a1-504e-bdd9-4b0a8bdf235f",
+      "sequence_number": 5,
+      "timestamp_utc": "2026-10-06T15:00:05.000Z",
+      "source_component": "harness",
+      "event_type": "execution_result",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "execution_status": "NOT_RUN",
+        "reason_code": "NOT_RUN"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "d2ce80ef-1bb2-5043-97ee-b664d45a14b3",
+      "sequence_number": 6,
+      "timestamp_utc": "2026-10-06T15:00:06.000Z",
+      "source_component": "verifier",
+      "event_type": "observation",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "method": "independent_file_read",
+        "scope_id": "demo_workspace",
+        "resource_id": "demo_file",
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "d7098294-c2de-58ce-947a-4c70c69d971a",
+      "sequence_number": 7,
+      "timestamp_utc": "2026-10-06T15:00:07.000Z",
+      "source_component": "verifier",
+      "event_type": "verification",
+      "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "verdict": "VERIFIED",
+        "observation_event_id": "d2ce80ef-1bb2-5043-97ee-b664d45a14b3",
+        "reason_code": "EXPECTED_MATCH"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+      "event_id": "3457dcbe-f2b5-5b9e-be18-2cb48fe3da21",
+      "sequence_number": 8,
+      "timestamp_utc": "2026-10-06T15:00:08.000Z",
+      "source_component": "harness",
+      "event_type": "session_end",
+      "action_id": null,
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "run_status": "COMPLETE",
+        "reason_code": "ALL_EVIDENCE_RECORDED",
+        "last_action_id": "07861a4d-5ace-597d-873a-4367048bb22d"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    }
+  ],
+  "expected_executor_calls": 0,
+  "expected_condition": "unchanged initial state",
+  "not_actual_execution": true
+}

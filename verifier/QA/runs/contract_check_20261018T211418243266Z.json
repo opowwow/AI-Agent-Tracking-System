@@ -1,0 +1,3618 @@
+{
+  "package": "BUILD-START-1.0",
+  "ran_at_utc": "2026-10-18T21:14:18.243266+00:00",
+  "python": "3.13.13",
+  "platform": "Windows",
+  "checker": "Project-specific subset checker; not official JSON Schema conformance.",
+  "scope": "Schemas and synthetic fixtures only. No application, model, database, browser or volunteer testing.",
+  "total_checks": 515,
+  "passed": 515,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "schema_subset_ack.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_error.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_event.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_events_response.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_integrity_response.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_request.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_sessions_response.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "schema_subset_stored_event.schema.json",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_request_allowed",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_request_extra_identity",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: extra properties"
+    },
+    {
+      "id": "example_request_extra_path",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: extra properties"
+    },
+    {
+      "id": "example_request_multiple",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: type"
+    },
+    {
+      "id": "example_request_wrong_tool",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$.tool: const"
+    },
+    {
+      "id": "example_request_multibyte_oversize",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "CONTENT_UTF8_BYTES"
+    },
+    {
+      "id": "example_request_empty_content",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_allowed_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_single_event_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_ack_success",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_sessions_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_denied_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_approval_granted_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_approval_rejected_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_invalid_request_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_verification_mismatch_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_observation_unavailable_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_tool_failed_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_empty_sessions",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_empty_events",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_missing_closure_session",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_integrity_valid",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_integrity_invalid",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_integrity_unavailable",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_backend_unavailable",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_event_missing_actor",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_event_extra_hash",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_event_sequence_bool",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_event_bad_date",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "day is out of range for month"
+    },
+    {
+      "id": "example_event_zero_sequence",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_event_wrong_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_event_raw_content",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_available_observation_null_match",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_action_without_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_session_with_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "example_ack_not_committed",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$.committed: const"
+    },
+    {
+      "id": "example_recorded_incomplete_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_recorded_incomplete_session",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_internal_failed_events_response",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "example_internal_failed_session",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "allowed_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_submission_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_ack_hash_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_hash_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_previous_hash_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_granted_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_submission_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_ack_hash_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_hash_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_previous_hash_8",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "approval_rejected_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "denied_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "invalid_request_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "observation_unavailable_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "tool_failed_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_trace_complete_linkage",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_1",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_2",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_3",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_4",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_5",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_6",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_submission_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_ack_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_previous_hash_7",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_fixture_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_stored_lengths",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "verification_mismatch_request_binding",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "missing_session_start_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_start_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_session_start",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_action_request_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_action_request",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_permission_decision_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_permission_decision",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_human_approval_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_human_approval",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_execution_result_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_execution_result",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_observation_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_observation",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_verification_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_verification",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_schema_version",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_session_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_sequence_number",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_timestamp_utc",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_source_component",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_event_type",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_action_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_actor_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_agent_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_payload",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_session_end_privacy",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "extra_payload_session_end",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "strict_json_'{\"a\":1,\"a\":2}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "DUPLICATE_JSON_KEY"
+    },
+    {
+      "id": "strict_json_'{\"x\":{\"a\":1,\"a\":2}}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "DUPLICATE_JSON_KEY"
+    },
+    {
+      "id": "strict_json_'{\"n\":NaN}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FLOAT_OR_NONFINITE"
+    },
+    {
+      "id": "strict_json_'{\"n\":Infinity}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FLOAT_OR_NONFINITE"
+    },
+    {
+      "id": "strict_json_'{\"n\":1.0}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FLOAT_OR_NONFINITE"
+    },
+    {
+      "id": "strict_json_'{\"n\":1e0}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FLOAT_OR_NONFINITE"
+    },
+    {
+      "id": "strict_json_'{\"n\":9007199254740992}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "INTEGER_RANGE"
+    },
+    {
+      "id": "strict_json_'{\"s\":\"\\\\ud800\"}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "'utf-8' codec can't encode character '\\ud800' in position 0: surrogates not allowed"
+    },
+    {
+      "id": "strict_json_'\\ufeff{\"x\":1}'",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+    },
+    {
+      "id": "valid_profile_'{\"x\":true,\"y\":null}'",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "valid_profile_'{\"n\":9007199254740991}'",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "valid_profile_'{\"n\":-9007199254740991}'",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "valid_profile_'{\"s\":\"ش\"}'",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "unsupported_schema_keyword",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "UNSUPPORTED_SCHEMA_KEYWORDS ['madeUp']"
+    },
+    {
+      "id": "reordered_keys_same_bytes",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "hash_reference_vector.json_bytes",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "hash_reference_vector.json_hash",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "request_fingerprint_vector.json_bytes",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "request_fingerprint_vector.json_hash",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ack_shape_valid_but_wrong_event",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "ACK_MISMATCH"
+    },
+    {
+      "id": "ack_wrong_sequence",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "ACK_MISMATCH"
+    },
+    {
+      "id": "ack_wrong_session",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "ACK_MISMATCH"
+    },
+    {
+      "id": "no_trailing_newline_event_hash",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$.event_hash: pattern"
+    },
+    {
+      "id": "no_trailing_newline_event_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$.event_id: pattern"
+    },
+    {
+      "id": "no_trailing_newline_reason",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "no_trailing_newline_timestamp",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "success_fact_must_come_from_executor",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "not_run_fact_must_come_from_harness",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "sequence_gap",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FIXTURE_SEQUENCE"
+    },
+    {
+      "id": "duplicate_id",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "DUPLICATE_EVENT"
+    },
+    {
+      "id": "actor_mismatch",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "IDENTITY_MISMATCH"
+    },
+    {
+      "id": "fingerprint_mismatch",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FINGERPRINT_MISMATCH"
+    },
+    {
+      "id": "observation_link_mismatch",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "VERIFICATION_LINK_OR_VERDICT"
+    },
+    {
+      "id": "wrong_verdict",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "VERIFICATION_LINK_OR_VERDICT"
+    },
+    {
+      "id": "closing_action_mismatch",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "ACTION_MISMATCH"
+    },
+    {
+      "id": "deny_but_executed",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "rejected_but_executed",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "$: oneOf"
+    },
+    {
+      "id": "missing_closure_not_complete",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "FIXTURE_BOUNDARIES"
+    },
+    {
+      "id": "utf8_boundary_2048",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "utf8_boundary_2049",
+      "expected_accept": false,
+      "accepted": false,
+      "result": "PASS",
+      "detail": "CONTENT_UTF8_BYTES"
+    },
+    {
+      "id": "fingerprint_covers_actor_id",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fingerprint_covers_agent_id",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fingerprint_covers_action_id",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fingerprint_covers_session_id",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fingerprint_covers_scope_id",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fingerprint_covers_policy_version",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "fingerprint_covers_arguments",
+      "expected_accept": true,
+      "accepted": true,
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

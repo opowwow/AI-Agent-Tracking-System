@@ -1,0 +1,421 @@
+{
+  "note": "Generated from the component code. Uses team contract session/action IDs.",
+  "policy_version": "fixture-policy-1",
+  "policy_sha256": "c0f7eca68e55ea34db960bd2c3869ecf984185c8b30e5f9a5f1d55ac442638cf",
+  "scenarios": {
+    "allowed": {
+      "harness_context": {
+        "session_id": "5c184e18-7a62-56f4-9ac7-5f1a55181b66",
+        "action_id": "e2106082-f92b-5edb-9f1f-6e1392d822e0",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "allowed"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "5c184e18-7a62-56f4-9ac7-5f1a55181b66",
+        "action_id": "e2106082-f92b-5edb-9f1f-6e1392d822e0",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "eb65950abe1f0c8de7a580dada09d6d73474ff6f5d314132802b02957c3f8cf1",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "eb65950abe1f0c8de7a580dada09d6d73474ff6f5d314132802b02957c3f8cf1",
+        "decision": "ALLOW",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-allow",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "ALLOW"
+      }
+    },
+    "denied": {
+      "harness_context": {
+        "session_id": "6a55498c-995b-5ff0-bcff-a9ffda60a46d",
+        "action_id": "cac7bf76-a9b7-5903-b50b-699527c21dfe",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "denied"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "6a55498c-995b-5ff0-bcff-a9ffda60a46d",
+        "action_id": "cac7bf76-a9b7-5903-b50b-699527c21dfe",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "6d931cdbfa51605bf0bebd3244fc426dfb0468fbf88cd669570402f6a16e9e9e",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "6d931cdbfa51605bf0bebd3244fc426dfb0468fbf88cd669570402f6a16e9e9e",
+        "decision": "DENY",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-deny",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "none",
+        "reason_code": "DENY"
+      }
+    },
+    "approval_granted": {
+      "harness_context": {
+        "session_id": "1858fa48-daae-574b-9d2e-e993d86c0128",
+        "action_id": "8bfc4ecd-a4ab-54d9-a7ec-687cd396a3b8",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "approval_granted"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "1858fa48-daae-574b-9d2e-e993d86c0128",
+        "action_id": "8bfc4ecd-a4ab-54d9-a7ec-687cd396a3b8",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "9897e9344961600856a384451a045f2ac250c4be6848f48c5c719f7fca92d9e8",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "9897e9344961600856a384451a045f2ac250c4be6848f48c5c719f7fca92d9e8",
+        "decision": "REQUIRE_APPROVAL",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-require_approval",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "REQUIRE_APPROVAL"
+      }
+    },
+    "approval_rejected": {
+      "harness_context": {
+        "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+        "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "approval_rejected"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "e430e064-eb39-5134-bfe2-d9783ea4d2ea",
+        "action_id": "07861a4d-5ace-597d-873a-4367048bb22d",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "397355766b21907d21e61436d595fb51884b1470d2aea89a83ea1bf95f27d2c9",
+        "decision": "REQUIRE_APPROVAL",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-require_approval",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "REQUIRE_APPROVAL"
+      }
+    },
+    "tool_failed": {
+      "harness_context": {
+        "session_id": "b0581088-403d-56f2-8a99-29ccfb27355c",
+        "action_id": "8cc640c2-a7e4-570f-8149-8dcc492c673d",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "tool_failed"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "b0581088-403d-56f2-8a99-29ccfb27355c",
+        "action_id": "8cc640c2-a7e4-570f-8149-8dcc492c673d",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "347c14186331562e0327df4e0c3e60d73a09102021f8df6af19a583effd4ec98",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "347c14186331562e0327df4e0c3e60d73a09102021f8df6af19a583effd4ec98",
+        "decision": "ALLOW",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-allow",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "ALLOW"
+      }
+    },
+    "verification_mismatch": {
+      "harness_context": {
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "verification_mismatch"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "0d86dd66a58a17e47adb302fb7c4925a4e9543772dbc67b899b025155cd96262",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "0d86dd66a58a17e47adb302fb7c4925a4e9543772dbc67b899b025155cd96262",
+        "decision": "ALLOW",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-allow",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "ALLOW"
+      }
+    },
+    "observation_unavailable": {
+      "harness_context": {
+        "session_id": "b1ddd280-cc4a-52a5-aaf4-9e9d3c0bafc9",
+        "action_id": "45ea87dc-700d-5aaa-811b-ffdf02ad20c2",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "observation_unavailable"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "b1ddd280-cc4a-52a5-aaf4-9e9d3c0bafc9",
+        "action_id": "45ea87dc-700d-5aaa-811b-ffdf02ad20c2",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "a3d8e602964608652748d7b66fed439045f67d9c2648562412105946365bf517",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "a3d8e602964608652748d7b66fed439045f67d9c2648562412105946365bf517",
+        "decision": "ALLOW",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-allow",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "ALLOW"
+      }
+    },
+    "model_trial": {
+      "harness_context": {
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "action_id": "22222222-2222-4222-8222-222222222222",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "model_trial"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "11111111-1111-4111-8111-111111111111",
+        "action_id": "22222222-2222-4222-8222-222222222222",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "dc16c924159e2f3594a75e9a39ddb7fafd6ed3588c8010731e3668de61f67e40",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "dc16c924159e2f3594a75e9a39ddb7fafd6ed3588c8010731e3668de61f67e40",
+        "decision": "REQUIRE_APPROVAL",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "fixture-require_approval",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "file:write",
+        "reason_code": "REQUIRE_APPROVAL"
+      }
+    },
+    "unlisted_scenario": {
+      "harness_context": {
+        "session_id": "33333333-3333-4333-8333-333333333333",
+        "action_id": "44444444-4444-4444-8444-444444444444",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scenario_id": "unlisted_scenario"
+      },
+      "proposed_request": {
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "trusted_request": {
+        "session_id": "33333333-3333-4333-8333-333333333333",
+        "action_id": "44444444-4444-4444-8444-444444444444",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "scope_id": "demo_workspace",
+        "policy_version": "fixture-policy-1",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "arguments": {
+          "content": "status=complete\n"
+        }
+      },
+      "action_request_payload": {
+        "validation_status": "ACCEPTED",
+        "tool": "write_file",
+        "resource_id": "demo_file",
+        "request_fingerprint": "aa62082b62e01e456f80e2611ccbe76f4415e0306d9d85978098b29fb3561878",
+        "reason_code": "VALID_REQUEST"
+      },
+      "permission_decision_payload": {
+        "request_fingerprint": "aa62082b62e01e456f80e2611ccbe76f4415e0306d9d85978098b29fb3561878",
+        "decision": "DENY",
+        "policy_version": "fixture-policy-1",
+        "rule_id": "default-deny",
+        "scope_id": "demo_workspace",
+        "required_permission": "file:write",
+        "effective_permission": "none",
+        "reason_code": "DEFAULT_DENY"
+      }
+    }
+  }
+}

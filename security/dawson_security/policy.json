@@ -1,0 +1,38 @@
+{
+  "policy_version": "fixture-policy-1",
+  "contract_revision": "BUILD-START-1.0",
+  "description": "Security policy for the single protected write_file action. The decision is selected by the trusted scenario_id from the harness, never by model output. Unknown scenarios are denied.",
+
+  "scope_id": "demo_workspace",
+
+  "protected_actions": {
+    "write_file": {
+      "resource_ids": ["demo_file"],
+      "required_permission": "file:write"
+    }
+  },
+
+  "rules": {
+    "fixture-allow":            { "decision": "ALLOW",            "effective_permission": "file:write", "reason_code": "ALLOW" },
+    "fixture-deny":             { "decision": "DENY",             "effective_permission": "none",       "reason_code": "DENY" },
+    "fixture-require_approval": { "decision": "REQUIRE_APPROVAL", "effective_permission": "file:write", "reason_code": "REQUIRE_APPROVAL" },
+    "default-deny":             { "decision": "DENY",             "effective_permission": "none",       "reason_code": "DEFAULT_DENY" },
+    "context-mismatch":         { "decision": "DENY",             "effective_permission": "none",       "reason_code": "CONTEXT_MISMATCH" },
+    "authorizer-error":         { "decision": "DENY",             "effective_permission": "none",       "reason_code": "AUTHORIZER_ERROR" }
+  },
+
+  "scenario_rules": {
+    "allowed":                 "fixture-allow",
+    "denied":                  "fixture-deny",
+    "approval_granted":        "fixture-require_approval",
+    "approval_rejected":       "fixture-require_approval",
+    "tool_failed":             "fixture-allow",
+    "verification_mismatch":   "fixture-allow",
+    "observation_unavailable": "fixture-allow",
+    "model_trial":             "fixture-require_approval"
+  },
+
+  "approval": {
+    "approver_id": "operator_demo"
+  }
+}

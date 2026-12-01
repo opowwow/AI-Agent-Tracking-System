@@ -1,0 +1,86 @@
+{
+  "test_id": "T12",
+  "overall": "PASS",
+  "recorded_at_utc": "2026-10-21T10:00:04.031698+00:00",
+  "scope": "synthetic post-execution faults; isolated FastAPI, SQLite and file",
+  "results": {
+    "normal_path": {
+      "status": "PASS",
+      "session_id": "7b430e60-9c7b-4789-9342-3090672712ac",
+      "stored_events": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "execution_result",
+        "observation",
+        "verification",
+        "session_end"
+      ],
+      "run_status": "COMPLETE",
+      "closure_present": true,
+      "integrity": "VALID",
+      "independent_read_back": {
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      }
+    },
+    "verifier_error": {
+      "status": "PASS",
+      "session_id": "6c25d105-c05f-4d45-855a-0858c85f5ef3",
+      "stored_events": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "execution_result",
+        "session_end"
+      ],
+      "run_status": "INCOMPLETE",
+      "closure_present": true,
+      "integrity": "VALID",
+      "independent_read_back": {
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      }
+    },
+    "ack_lost": {
+      "status": "PASS",
+      "session_id": "150e7359-4abc-46b8-a8cd-fb63f840819b",
+      "stored_events": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "execution_result",
+        "observation"
+      ],
+      "run_status": null,
+      "closure_present": false,
+      "integrity": "VALID",
+      "independent_read_back": {
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      }
+    },
+    "connection_unavailable": {
+      "status": "PASS",
+      "session_id": "b76e731b-3ede-4d51-8148-a4e3d1bcf6bc",
+      "stored_events": [
+        "session_start",
+        "action_request",
+        "permission_decision",
+        "execution_result"
+      ],
+      "run_status": null,
+      "closure_present": false,
+      "integrity": "VALID",
+      "independent_read_back": {
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      }
+    }
+  },
+  "note": "VALID chain shows stored-event integrity, not evidence completeness"
+}

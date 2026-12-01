@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "session_id": "5e6a24f2-23d7-5e71-bdfb-6925681624ef",
+      "scenario_id": "internal_failed",
+      "input_mode": "SCRIPTED",
+      "started_at_utc": "2026-10-06T15:00:01.000Z",
+      "run_status": "FAILED",
+      "closure_present": true
+    }
+  ]
+}

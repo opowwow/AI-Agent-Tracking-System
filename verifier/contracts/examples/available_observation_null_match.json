@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.2",
+  "session_id": "5c184e18-7a62-56f4-9ac7-5f1a55181b66",
+  "event_id": "0ba2fc81-e2b7-500c-9775-16853eaa8e6b",
+  "sequence_number": 5,
+  "timestamp_utc": "2026-10-06T15:00:05.000Z",
+  "source_component": "verifier",
+  "event_type": "observation",
+  "action_id": "e2106082-f92b-5edb-9f1f-6e1392d822e0",
+  "actor_id": "student_demo",
+  "agent_id": "scripted_demo",
+  "payload": {
+    "method": "independent_file_read",
+    "scope_id": "demo_workspace",
+    "resource_id": "demo_file",
+    "observation_status": "AVAILABLE",
+    "expected_match": null,
+    "reason_code": "EXPECTED_MATCH"
+  },
+  "privacy": {
+    "data_classification": "synthetic",
+    "redacted_fields": []
+  }
+}

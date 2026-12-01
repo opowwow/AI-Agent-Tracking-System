@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ack schema json",
+  "description": "Shape of a success acknowledgement. Sender, matching identifiers and actual commit require runtime checks.",
+  "type": "object",
+  "properties": {
+    "accepted": {
+      "const": true
+    },
+    "committed": {
+      "const": true
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$(?![\\s\\S])"
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$(?![\\s\\S])"
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "event_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "canonicalization_version": {
+      "const": "py-json-v1"
+    },
+    "received_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$(?![\\s\\S])"
+    }
+  },
+  "required": [
+    "accepted",
+    "committed",
+    "event_id",
+    "session_id",
+    "sequence_number",
+    "event_hash",
+    "canonicalization_version",
+    "received_at_utc"
+  ],
+  "additionalProperties": false
+}

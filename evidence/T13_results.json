@@ -1,0 +1,15 @@
+{
+  "test_id": "T13",
+  "recorded_at_utc": "2026-10-21T10:00:05.321152+00:00",
+  "result": "INCONCLUSIVE",
+  "checks": {
+    "allowed_content_not_disclosed": true,
+    "invalid_event_error_safe": true,
+    "seeded_metadata_recorder_rejected": true,
+    "seeded_metadata_rejected": true
+  },
+  "setup_failure_type": null,
+  "dashboard_ui": "NOT_TESTED",
+  "scope": "isolated SQLite, synthetic file, recorder, security, API/errors",
+  "note": "A real browser check is still needed. This searches for the exact synthetic seed only, not transformed or encoded leaks. The fixture file intentionally contains the seed during this test."
+}

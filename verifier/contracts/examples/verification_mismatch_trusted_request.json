@@ -1,0 +1,13 @@
+{
+  "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+  "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+  "actor_id": "student_demo",
+  "agent_id": "scripted_demo",
+  "scope_id": "demo_workspace",
+  "policy_version": "fixture-policy-1",
+  "tool": "write_file",
+  "resource_id": "demo_file",
+  "arguments": {
+    "content": "status=complete\n"
+  }
+}

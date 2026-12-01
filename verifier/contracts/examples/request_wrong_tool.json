@@ -1,0 +1,7 @@
+{
+  "tool": "shell",
+  "resource_id": "demo_file",
+  "arguments": {
+    "content": "status=complete\n"
+  }
+}

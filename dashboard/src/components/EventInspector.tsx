@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   X,
   Shield,
@@ -40,6 +40,27 @@ export const EventInspector: React.FC<EventInspectorProps> = ({
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedHash, setCopiedHash] = useState<string | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+useEffect(() => {
+  if (!eventId) return;
+
+  const previousFocus = document.activeElement as HTMLElement | null;
+  closeButtonRef.current?.focus();
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+    }
+  };
+
+  document.addEventListener('keydown', handleKeyDown);
+  return () => {
+    document.removeEventListener('keydown', handleKeyDown);
+    previousFocus?.focus();
+  };
+}, [eventId, onClose]);
 
   useEffect(() => {
     if (!eventId) {
@@ -128,6 +149,7 @@ export const EventInspector: React.FC<EventInspectorProps> = ({
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-cyber-700 transition-colors"

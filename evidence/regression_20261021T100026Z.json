@@ -1,0 +1,100 @@
+{
+  "generated_at_utc": "2026-10-21T09:59:59.800448+00:00",
+  "python": "3.12.10",
+  "mode": "offline only",
+  "results": [
+    {
+      "name": "T06",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T06.py",
+      "script_sha256": "0f3c0a9edb1a89fb4388a10d6b75bb96347bc893a860ee6d4c3d641f8b038c27",
+      "exit_code": 0,
+      "elapsed_seconds": 1.31
+    },
+    {
+      "name": "T07\u2013T11",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T07_T11.py",
+      "script_sha256": "4c26c71d64ef808bc66a7a0506eeb39f8bd2f25a0d3811315228eefb9c069003",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5
+    },
+    {
+      "name": "T12",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T12.py",
+      "script_sha256": "842a5e3aba6fa221661417aa41a2f7e07665636f7b7cb7dfe9deb27e01ebb74a",
+      "exit_code": 0,
+      "elapsed_seconds": 1.55
+    },
+    {
+      "name": "T13 automated",
+      "status": "INCONCLUSIVE",
+      "reason": "T13 browser privacy still untested",
+      "script": "integration/test_T13.py",
+      "script_sha256": "44619562da9280a907b5f7295d9a92b7e35f95fbf3419991aafed20e093f9e9f",
+      "exit_code": 2,
+      "elapsed_seconds": 1.28
+    },
+    {
+      "name": "T16",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T16.py",
+      "script_sha256": "2750b6907e5f23e3895a5a0cc5f6f6c4db4fb93677a67a277b21ea007342e6b7",
+      "exit_code": 0,
+      "elapsed_seconds": 1.39
+    },
+    {
+      "name": "T18",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T18.py",
+      "script_sha256": "2fbdb3779dbce150bc6dd1f3b691f7224eeec52d287710358185b6d3e494d502",
+      "exit_code": 0,
+      "elapsed_seconds": 1.58
+    },
+    {
+      "name": "T20 negative inputs",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T20_negative.py",
+      "script_sha256": "4d507c51b2b2a1f6c05b1b3e3da22eabcdbd7b3e97faf728c87ab99572b94dc4",
+      "exit_code": 0,
+      "elapsed_seconds": 1.44
+    },
+    {
+      "name": "T21 backend",
+      "status": "PASS",
+      "reason": "",
+      "script": "integration/test_T21_backend.py",
+      "script_sha256": "c17fdd946ffd7db7daa260c8ed5fd10cd447dfef6bb7655dddc29f9297299f1f",
+      "exit_code": 0,
+      "elapsed_seconds": 1.5
+    },
+    {
+      "name": "T17/T21 dashboard unit",
+      "status": "PASS",
+      "reason": "",
+      "exit_code": 0,
+      "elapsed_seconds": 6.77
+    },
+    {
+      "name": "Dashboard production build",
+      "status": "PASS",
+      "reason": "",
+      "exit_code": 0,
+      "elapsed_seconds": 8.66
+    }
+  ],
+  "outside_this_run": [
+    "T01\u2013T04 and other tests not explicitly listed above",
+    "T20 genuine Ollama model protected-path and interactive human approval",
+    "T13 privacy in a real browser; T17 live browser accessibility and contrast",
+    "T21 browser review and acceptance mapping by the team"
+  ],
+  "result": "INCOMPLETE"
+}

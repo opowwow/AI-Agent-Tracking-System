@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "5e6a24f2-23d7-5e71-bdfb-6925681624ef",
+        "event_id": "1b7e5f72-3acc-5d71-b71d-158b8b9a2af4",
+        "sequence_number": 1,
+        "timestamp_utc": "2026-10-06T15:00:01.000Z",
+        "source_component": "harness",
+        "event_type": "session_start",
+        "action_id": null,
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "scenario_id": "internal_failed",
+          "input_mode": "SCRIPTED",
+          "fixture_version": "start-1"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_hash": "4ac140a565924f439dcc957ce1541f9ff135e99bc61b2999482bf502b9387518",
+        "received_at_utc": "2026-10-06T15:00:01.000Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "5e6a24f2-23d7-5e71-bdfb-6925681624ef",
+        "event_id": "c3dc0ff7-a3c9-5e01-a0db-b325132bf355",
+        "sequence_number": 2,
+        "timestamp_utc": "2026-10-06T15:00:07.000Z",
+        "source_component": "harness",
+        "event_type": "session_end",
+        "action_id": null,
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "run_status": "FAILED",
+          "reason_code": "INTERNAL_SETUP_FAILURE",
+          "last_action_id": null
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "4ac140a565924f439dcc957ce1541f9ff135e99bc61b2999482bf502b9387518",
+        "event_hash": "05a741059878a85e3536baf78b65e459a1f26e9776ccc344311d66153e6de284",
+        "received_at_utc": "2026-10-06T15:00:07.000Z"
+      }
+    }
+  ]
+}

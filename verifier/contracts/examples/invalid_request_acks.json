@@ -1,0 +1,62 @@
+[
+  {
+    "accepted": true,
+    "committed": true,
+    "event_id": "183f428e-b12b-55f3-ae9b-a5901c864175",
+    "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+    "sequence_number": 1,
+    "event_hash": "9342b073150fbc71474452022750cbc5626d8446c7b2fb356850e7397a1ed22d",
+    "canonicalization_version": "py-json-v1",
+    "received_at_utc": "2026-10-06T15:00:01.001Z"
+  },
+  {
+    "accepted": true,
+    "committed": true,
+    "event_id": "ae9f7608-3820-5d61-970a-684b953da13f",
+    "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+    "sequence_number": 2,
+    "event_hash": "d526acf21d2cb1ccec0a54e69c81d0ac8452a5b3bd26968499899725b3e1234c",
+    "canonicalization_version": "py-json-v1",
+    "received_at_utc": "2026-10-06T15:00:02.001Z"
+  },
+  {
+    "accepted": true,
+    "committed": true,
+    "event_id": "d372add4-926c-53df-8a19-813d38ed3001",
+    "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+    "sequence_number": 3,
+    "event_hash": "ec3ec2c485a8f21fb49142542b1591fbe03bb9eb6ede954687abc67b0c87c65f",
+    "canonicalization_version": "py-json-v1",
+    "received_at_utc": "2026-10-06T15:00:03.001Z"
+  },
+  {
+    "accepted": true,
+    "committed": true,
+    "event_id": "aa458901-16f6-5fb0-9ee8-f4af317708a3",
+    "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+    "sequence_number": 4,
+    "event_hash": "119af64b45967e8acd9a17cc1e8d8d6c91726b7053f414c277c8fbd43de48989",
+    "canonicalization_version": "py-json-v1",
+    "received_at_utc": "2026-10-06T15:00:04.001Z"
+  },
+  {
+    "accepted": true,
+    "committed": true,
+    "event_id": "c1111e54-d277-5cc9-a07b-4c04a7ad15f8",
+    "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+    "sequence_number": 5,
+    "event_hash": "b21cb634bcc2b4ebe65ecfbe8dfae7eae50655c33923dbf25af57e9b2ce72abd",
+    "canonicalization_version": "py-json-v1",
+    "received_at_utc": "2026-10-06T15:00:05.001Z"
+  },
+  {
+    "accepted": true,
+    "committed": true,
+    "event_id": "3cafc7e9-8895-54eb-bf7e-fcaf3abefe98",
+    "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+    "sequence_number": 6,
+    "event_hash": "831c5521613c820334a741a3213b7e53c2be66a0551fc2349c6fc79e39e99d0c",
+    "canonicalization_version": "py-json-v1",
+    "received_at_utc": "2026-10-06T15:00:06.001Z"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "accepted": true,
+  "committed": true,
+  "event_id": "9d1f80ef-6d14-5368-8ea9-fac82f4eda07",
+  "session_id": "5c184e18-7a62-56f4-9ac7-5f1a55181b66",
+  "sequence_number": 1,
+  "event_hash": "b8de4193513b88c0a0d4896ae18b99e5dbfc2e981451b06734e4e75fbe81be0d",
+  "canonicalization_version": "py-json-v1",
+  "received_at_utc": "2026-10-06T15:00:01.001Z"
+}

@@ -28,7 +28,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 }) => {
   const totalSessions = sessions.length;
   const completedSessions = sessions.filter((s) => s.run_status === 'COMPLETE').length;
-  const activeSessions = sessions.filter((s) => !s.closure_present).length;
+  const noClosureSessions = sessions.filter((s) => !s.closure_present).length;
 
   const latestSession = sessions.length > 0 ? sessions[sessions.length - 1] : null;
   const latestTime = latestSession ? formatUtcTimestamp(latestSession.started_at_utc) : null;
@@ -97,20 +97,22 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
         <div className="p-4 rounded-xl bg-cyber-900 border border-cyber-700">
           <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-[11px] font-mono uppercase">Complete Runs</span>
+            <span className="text-[11px] font-mono uppercase">Reported Complete</span>
             <CheckCircle className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl font-bold font-mono text-emerald-400">{completedSessions}</div>
-          <p className="text-[11px] text-slate-500 font-mono mt-1">Sessions marked complete</p>
+          <p className="text-[11px] text-slate-500 font-mono mt-1">Closure label only; inspect evidence and verification separately</p>
         </div>
 
         <div className="p-4 rounded-xl bg-cyber-900 border border-cyber-700">
           <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-[11px] font-mono uppercase">Active / In-Flight</span>
+            <span className="text-[11px] font-mono uppercase">No Closure Recorded</span>
             <Activity className="w-4 h-4 text-cyan-400" />
           </div>
-          <div className="text-2xl font-bold font-mono text-cyan-400">{activeSessions}</div>
-          <p className="text-[11px] text-slate-500 font-mono mt-1">Open recording streams</p>
+          <div className="text-2xl font-bold font-mono text-cyan-400">{noClosureSessions}</div>
+          <p className="text-[11px] text-slate-500 font-mono mt-1">
+            {backendConnected ? 'May include active runs or lost closure evidence' : 'Last known count (cached)'}
+          </p>
         </div>
 
         <div className="p-4 rounded-xl bg-cyber-900 border border-cyber-700">
@@ -256,10 +258,18 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                         </span>
                       </td>
                       <td className="py-3 text-right">
-                        <span className="inline-flex items-center text-cyan-400 hover:text-cyan-300 text-[11px] font-medium">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onExploreSession(session);
+                          }}
+                          aria-label={`Inspect session ${session.scenario_id}, ${session.session_id}`}
+                          className="inline-flex items-center text-cyan-400 hover:text-cyan-300 text-[11px] font-medium rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                        >
                           <span>Inspect</span>
                           <ChevronRight className="w-3 h-3 ml-0.5" />
-                        </span>
+                        </button>
                       </td>
                     </tr>
                   );

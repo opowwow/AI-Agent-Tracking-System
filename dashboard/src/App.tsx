@@ -68,6 +68,7 @@ export const App: React.FC = () => {
 
   // Quick integrity badge state for active session header
   const [quickIntegrity, setQuickIntegrity] = useState<IntegrityResponse | null>(null);
+  const dataAvailable = backendOnline && !sessionsError;
 
   // Fetch all sessions
   const fetchSessions = useCallback(async () => {
@@ -78,10 +79,10 @@ export const App: React.FC = () => {
       setSessions(data);
       setBackendOnline(true);
 
-      // Auto-select first session if none selected yet
-      if (data.length > 0 && !selectedSession) {
-        setSelectedSession(data[0]);
-      }
+      // Refresh the selected session's closure and run status from the latest API response.
+      setSelectedSession((current) =>
+        current ? data.find((item) => item.session_id === current.session_id) ?? null : data[0] ?? null
+      );
     } catch (err) {
       setBackendOnline(false);
       if (err instanceof ApiClientError) {
@@ -92,7 +93,7 @@ export const App: React.FC = () => {
     } finally {
       setLoadingSessions(false);
     }
-  }, [selectedSession]);
+  }, []);
 
   // Fetch events for active session
   const fetchEventsForSession = useCallback(async (sessionId: string) => {
@@ -179,11 +180,13 @@ export const App: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             {selectedSession && (
               <div className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-cyber-850 border border-cyber-750 text-xs font-mono">
-                <span className="text-slate-400 text-[10px] uppercase">Active:</span>
+                <span className="text-slate-400 text-[10px] uppercase">
+                  {dataAvailable ? 'Selected:' : 'Last selected (cached):'}
+                </span>
                 <span className="text-cyan-300 font-semibold">{selectedSession.scenario_id}</span>
                 <span className="text-slate-500 text-[11px]">({truncateUuid(selectedSession.session_id)})</span>
 
-                {quickIntegrity && (
+                {dataAvailable && quickIntegrity && (
                   <span
                     className={`ml-1 px-1.5 py-0.2 rounded text-[10px] font-bold ${
                       quickIntegrity.status === 'VALID'
@@ -282,7 +285,7 @@ export const App: React.FC = () => {
           >
             <Lock className="w-3.5 h-3.5 text-emerald-400" />
             <span>Integrity Audit</span>
-            {quickIntegrity && (
+            {dataAvailable && quickIntegrity && (
               <span
                 className={`text-[9px] px-1 rounded uppercase font-bold ${
                   quickIntegrity.status === 'VALID' ? 'text-emerald-400' : 'text-rose-400'
@@ -297,6 +300,11 @@ export const App: React.FC = () => {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
+        {!backendOnline && sessionsError && (
+          <div role="alert" className="mb-4 rounded-xl border border-rose-800 bg-rose-950/40 p-4 text-xs text-rose-200">
+            Backend unavailable. Previously loaded session data may be stale; current run status is unknown.
+          </div>
+        )}
         {activeTab === 'overview' && (
           <OverviewPage
             sessions={sessions}
@@ -357,8 +365,16 @@ export const App: React.FC = () => {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>AI Agent Tracking System (AI Black Box) — Forensics & Flight Recorder</span>
           <span className="flex items-center space-x-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <span>Forensics Engine Operational</span>
+            <span 
+              className={
+                dataAvailable
+                  ? 'w-1.5 h-1.5 rounded-full bg-emerald-400'
+                  : 'w-1.5 h-1.5 rounded-full bg-rose-500'
+                } 
+              />
+            <span>
+              {dataAvailable ? 'Forensics Engine Operational' : 'Forensics Engin Unavailable'} 
+            </span>
           </span>
         </div>
       </footer>

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.2",
+  "session_id": "5c184e18-7a62-56f4-9ac7-5f1a55181b66",
+  "event_id": "81dbb7ed-eee7-5919-b365-c56c425ed040",
+  "sequence_number": 2,
+  "timestamp_utc": "2026-10-06T15:00:02.000Z",
+  "source_component": "harness",
+  "event_type": "action_request",
+  "action_id": "e2106082-f92b-5edb-9f1f-6e1392d822e0",
+  "actor_id": "student_demo",
+  "agent_id": "scripted_demo",
+  "payload": {
+    "validation_status": "ACCEPTED",
+    "tool": "write_file",
+    "resource_id": "demo_file",
+    "request_fingerprint": "eb65950abe1f0c8de7a580dada09d6d73474ff6f5d314132802b02957c3f8cf1",
+    "reason_code": "VALID_REQUEST",
+    "arguments": {
+      "content": "not allowed in event"
+    }
+  },
+  "privacy": {
+    "data_classification": "synthetic",
+    "redacted_fields": []
+  }
+}

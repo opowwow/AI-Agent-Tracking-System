@@ -1,0 +1,27 @@
+{
+  "scope": "isolated FastAPI TestClient with temporary SQLite databases",
+  "recorded_at_utc": "2026-10-21T10:00:02.505729+00:00",
+  "results": {
+    "T07": {
+      "status": "PASS",
+      "check": "Local recorder and API rejected malformed events; chain unchanged"
+    },
+    "T08": {
+      "status": "PASS",
+      "check": "Duplicate ID rejected without changing either table or chain head"
+    },
+    "T09": {
+      "status": "PASS",
+      "check": "Gap rejected; ordered events remain [1, 2]"
+    },
+    "T10": {
+      "status": "PASS",
+      "check": "Late out-of-order event rejected; stored order remains [1, 2, 3]"
+    },
+    "T11": {
+      "status": "PASS",
+      "check": "Injected post-insert failure rolled back; same event then committed"
+    }
+  },
+  "overall": "PASS"
+}

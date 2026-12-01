@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "session_id": "811abde6-f6f6-54a5-b608-fe65cf5c8d4c",
+      "scenario_id": "recorded_incomplete",
+      "input_mode": "SCRIPTED",
+      "started_at_utc": "2026-10-06T15:00:01.000Z",
+      "run_status": "INCOMPLETE",
+      "closure_present": true
+    }
+  ]
+}

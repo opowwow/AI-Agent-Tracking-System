@@ -170,29 +170,42 @@ def run_case(backend, scenario_id, override, approval_answer, workspace):
         expected_condition=expected_condition
     )
 
-    independent = observe(
-        trusted, workspace, target_name=fixture.file_name
-    )
+    try:
+        independent = observe(
+            trusted, workspace, target_name=fixture.file_name
+        )
 
-    observation = independent.observation_payload()
+        observation = independent.observation_payload()
 
-    observation_event = recorder.submit(
-        "observation",
-        "verifier",
-        observation,
-        session.action_id
-    )
+        observation_event = recorder.submit(
+            "observation",
+            "verifier",
+            observation,
+            session.action_id
+        )
 
-    verification = independent.verification_payload(
-        observation_event["event_id"]
-    )
+        verification = independent.verification_payload(
+            observation_event["event_id"]
+        )
 
-    recorder.submit(
-        "verification",
-        "verifier",
-        verification,
-        session.action_id
-    )
+        recorder.submit(
+            "verification",
+            "verifier",
+            verification,
+            session.action_id
+        )
+
+    except Exception:
+        if not recorder.stopped:
+            try:
+                recorder.submit("session_end", "recorder", {
+                    "run_status": "INCOMPLETE",
+                    "reason_code": "POST_EXECUTION_EVIDENCE_MISSING",
+                    "last_action_id": session.action_id
+                })
+            except Exception:
+                pass
+        raise
 
     recorder.submit("session_end", "harness", {
         "run_status": "COMPLETE",
@@ -223,6 +236,9 @@ def main():
     spec = importlib.util.spec_from_file_location(
         "team_contract_checker", checker_path
     )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("CONTRACT_CHECKER_UNAVAILABLE")
+
     checker = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(checker)
 

@@ -1,0 +1,282 @@
+[
+  {
+    "path": "contracts/examples/request_allowed.json",
+    "schema": "request.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/request_extra_identity.json",
+    "schema": "request.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/request_extra_path.json",
+    "schema": "request.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/request_multiple.json",
+    "schema": "request.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/request_wrong_tool.json",
+    "schema": "request.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/request_multibyte_oversize.json",
+    "schema": "request.schema.json",
+    "expected_valid": false,
+    "category": "profile",
+    "reason": "4098 UTF-8 bytes, though below 4096 characters"
+  },
+  {
+    "path": "contracts/examples/request_empty_content.json",
+    "schema": "request.schema.json",
+    "expected_valid": true,
+    "category": "profile",
+    "reason": "Valid structure, not proof that the intended task succeeded"
+  },
+  {
+    "path": "contracts/examples/allowed_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/single_event_response.json",
+    "schema": "stored_event.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/ack_success.json",
+    "schema": "ack.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/sessions_response.json",
+    "schema": "sessions_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/denied_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/approval_granted_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/approval_rejected_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/invalid_request_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/verification_mismatch_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/observation_unavailable_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/tool_failed_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/empty_sessions.json",
+    "schema": "sessions_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/empty_events.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/missing_closure_session.json",
+    "schema": "sessions_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/integrity_valid.json",
+    "schema": "integrity_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/integrity_invalid.json",
+    "schema": "integrity_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/integrity_unavailable.json",
+    "schema": "integrity_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/backend_unavailable.json",
+    "schema": "error.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_missing_actor.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_extra_hash.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_sequence_bool.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_bad_date.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_zero_sequence.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_wrong_version.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/event_raw_content.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/available_observation_null_match.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/action_without_action_id.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/session_with_action_id.json",
+    "schema": "event.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/ack_not_committed.json",
+    "schema": "ack.schema.json",
+    "expected_valid": false,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/recorded_incomplete_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/recorded_incomplete_session.json",
+    "schema": "sessions_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/internal_failed_events_response.json",
+    "schema": "events_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  },
+  {
+    "path": "contracts/examples/internal_failed_session.json",
+    "schema": "sessions_response.schema.json",
+    "expected_valid": true,
+    "category": "schema",
+    "reason": ""
+  }
+]

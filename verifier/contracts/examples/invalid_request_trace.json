@@ -1,0 +1,139 @@
+{
+  "synthetic_fixture": true,
+  "events": [
+    {
+      "schema_version": "0.2",
+      "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+      "event_id": "183f428e-b12b-55f3-ae9b-a5901c864175",
+      "sequence_number": 1,
+      "timestamp_utc": "2026-10-06T15:00:01.000Z",
+      "source_component": "harness",
+      "event_type": "session_start",
+      "action_id": null,
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "scenario_id": "invalid_request",
+        "input_mode": "SCRIPTED",
+        "fixture_version": "start-1"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+      "event_id": "ae9f7608-3820-5d61-970a-684b953da13f",
+      "sequence_number": 2,
+      "timestamp_utc": "2026-10-06T15:00:02.000Z",
+      "source_component": "harness",
+      "event_type": "action_request",
+      "action_id": "330d09f3-cb8a-5ae0-bf4a-de67352e7907",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "validation_status": "REJECTED",
+        "tool": null,
+        "resource_id": null,
+        "request_fingerprint": null,
+        "reason_code": "INVALID_REQUEST"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+      "event_id": "d372add4-926c-53df-8a19-813d38ed3001",
+      "sequence_number": 3,
+      "timestamp_utc": "2026-10-06T15:00:03.000Z",
+      "source_component": "harness",
+      "event_type": "execution_result",
+      "action_id": "330d09f3-cb8a-5ae0-bf4a-de67352e7907",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "request_fingerprint": null,
+        "execution_status": "NOT_RUN",
+        "reason_code": "NOT_RUN"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+      "event_id": "aa458901-16f6-5fb0-9ee8-f4af317708a3",
+      "sequence_number": 4,
+      "timestamp_utc": "2026-10-06T15:00:04.000Z",
+      "source_component": "verifier",
+      "event_type": "observation",
+      "action_id": "330d09f3-cb8a-5ae0-bf4a-de67352e7907",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "method": "independent_file_read",
+        "scope_id": "demo_workspace",
+        "resource_id": "demo_file",
+        "observation_status": "AVAILABLE",
+        "expected_match": true,
+        "reason_code": "EXPECTED_MATCH"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+      "event_id": "c1111e54-d277-5cc9-a07b-4c04a7ad15f8",
+      "sequence_number": 5,
+      "timestamp_utc": "2026-10-06T15:00:05.000Z",
+      "source_component": "verifier",
+      "event_type": "verification",
+      "action_id": "330d09f3-cb8a-5ae0-bf4a-de67352e7907",
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "verdict": "VERIFIED",
+        "observation_event_id": "aa458901-16f6-5fb0-9ee8-f4af317708a3",
+        "reason_code": "EXPECTED_MATCH"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    },
+    {
+      "schema_version": "0.2",
+      "session_id": "fb393962-7f3d-5ecf-aedd-73e162b3b984",
+      "event_id": "3cafc7e9-8895-54eb-bf7e-fcaf3abefe98",
+      "sequence_number": 6,
+      "timestamp_utc": "2026-10-06T15:00:06.000Z",
+      "source_component": "harness",
+      "event_type": "session_end",
+      "action_id": null,
+      "actor_id": "student_demo",
+      "agent_id": "scripted_demo",
+      "payload": {
+        "run_status": "COMPLETE",
+        "reason_code": "ALL_EVIDENCE_RECORDED",
+        "last_action_id": "330d09f3-cb8a-5ae0-bf4a-de67352e7907"
+      },
+      "privacy": {
+        "data_classification": "synthetic",
+        "redacted_fields": []
+      }
+    }
+  ],
+  "expected_executor_calls": 0,
+  "expected_condition": "unchanged initial state",
+  "not_actual_execution": true
+}

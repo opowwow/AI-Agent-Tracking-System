@@ -1,0 +1,67 @@
+{
+  "synthetic_design_examples": true,
+  "not_implemented_functions": true,
+  "verifier_input": {
+    "fixture_version": "start-1",
+    "session_id": "5c184e18-7a62-56f4-9ac7-5f1a55181b66",
+    "action_id": "e2106082-f92b-5edb-9f1f-6e1392d822e0",
+    "scope_id": "demo_workspace",
+    "resource_id": "demo_file",
+    "expected_condition": "SUCCESSFUL_FINAL_STATE"
+  },
+  "expected_condition_source": "Trusted harness fixture, never model output. Use INITIAL_UNCHANGED_STATE for a blocked request.",
+  "fixture_conditions": {
+    "INITIAL_UNCHANGED_STATE": "status=pending\n",
+    "SUCCESSFUL_FINAL_STATE": "status=complete\n"
+  },
+  "verifier_output": {
+    "observation_payload": {
+      "method": "independent_file_read",
+      "scope_id": "demo_workspace",
+      "resource_id": "demo_file",
+      "observation_status": "AVAILABLE",
+      "expected_match": true,
+      "reason_code": "EXPECTED_MATCH"
+    },
+    "verification_payload_after_observation_id_allocated": {
+      "verdict": "VERIFIED",
+      "observation_event_id": "0ba2fc81-e2b7-500c-9775-16853eaa8e6b",
+      "reason_code": "EXPECTED_MATCH"
+    }
+  },
+  "security_input": "Validated request plus harness identity/session/action and trusted scope/policy context. See allowed_trusted_request.json.",
+  "security_output": {
+    "request_fingerprint": "eb65950abe1f0c8de7a580dada09d6d73474ff6f5d314132802b02957c3f8cf1",
+    "decision": "ALLOW",
+    "policy_version": "fixture-policy-1",
+    "rule_id": "fixture-allow",
+    "scope_id": "demo_workspace",
+    "required_permission": "file:write",
+    "effective_permission": "file:write",
+    "reason_code": "ALLOW"
+  },
+  "executor_input_rule": "Same validated bound request used for the decision. Require all pre-action commit ACKs, valid policy and any bound single-use approval before invocation.",
+  "executor_output": {
+    "request_fingerprint": "eb65950abe1f0c8de7a580dada09d6d73474ff6f5d314132802b02957c3f8cf1",
+    "execution_status": "SUCCEEDED",
+    "reason_code": "SUCCEEDED"
+  },
+  "environment_inputs": {
+    "disposable_workspace_path": "[UNKNOWN]",
+    "configured_backend_address": "[UNKNOWN]",
+    "local_model_runtime_and_settings": "[UNKNOWN]"
+  },
+  "untrusted_output_never_controls": [
+    "actor_id",
+    "agent_id",
+    "scope_id",
+    "policy_version",
+    "approval",
+    "expected_condition",
+    "workspace_path"
+  ],
+  "ui_partial_fixture_explanations": {
+    "recorded_incomplete": "Executor result handoff lost before recorder submission. Recorder still receives observation and closes INCOMPLETE. Not a POST failure followed by retry.",
+    "internal_failed": "Harness records setup error and closes FAILED before creating an action. Complete fixture checker does not cover early failure paths."
+  }
+}

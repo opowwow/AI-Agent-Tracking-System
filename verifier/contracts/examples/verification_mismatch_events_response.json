@@ -1,0 +1,217 @@
+{
+  "items": [
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "ba835684-7a76-53d3-97f0-574a22b782fe",
+        "sequence_number": 1,
+        "timestamp_utc": "2026-10-06T15:00:01.000Z",
+        "source_component": "harness",
+        "event_type": "session_start",
+        "action_id": null,
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "scenario_id": "verification_mismatch",
+          "input_mode": "SCRIPTED",
+          "fixture_version": "start-1"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "event_hash": "0841c7a41605001cf6e7b81f5493d33fbc18f5a8209037328f457ca4058fca66",
+        "received_at_utc": "2026-10-06T15:00:01.001Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "23729efc-5b46-59f5-9d0c-af7889d06069",
+        "sequence_number": 2,
+        "timestamp_utc": "2026-10-06T15:00:02.000Z",
+        "source_component": "harness",
+        "event_type": "action_request",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "validation_status": "ACCEPTED",
+          "tool": "write_file",
+          "resource_id": "demo_file",
+          "request_fingerprint": "0d86dd66a58a17e47adb302fb7c4925a4e9543772dbc67b899b025155cd96262",
+          "reason_code": "VALID_REQUEST"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "0841c7a41605001cf6e7b81f5493d33fbc18f5a8209037328f457ca4058fca66",
+        "event_hash": "daa635c3485142f49929d588d42c5bbe555cbf74c0363ce8b3c4a29978c301a4",
+        "received_at_utc": "2026-10-06T15:00:02.001Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "f5c53c91-322f-5b3f-b112-95ddf8720efa",
+        "sequence_number": 3,
+        "timestamp_utc": "2026-10-06T15:00:03.000Z",
+        "source_component": "security",
+        "event_type": "permission_decision",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "request_fingerprint": "0d86dd66a58a17e47adb302fb7c4925a4e9543772dbc67b899b025155cd96262",
+          "decision": "ALLOW",
+          "policy_version": "fixture-policy-1",
+          "rule_id": "fixture-allow",
+          "scope_id": "demo_workspace",
+          "required_permission": "file:write",
+          "effective_permission": "file:write",
+          "reason_code": "ALLOW"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "daa635c3485142f49929d588d42c5bbe555cbf74c0363ce8b3c4a29978c301a4",
+        "event_hash": "8e71a61c94d33e49b0d4c66be118d2968e185bed715356733e01c421ea36e6a9",
+        "received_at_utc": "2026-10-06T15:00:03.001Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "1f55bdf9-ce14-5efb-8c97-38b0ad307895",
+        "sequence_number": 4,
+        "timestamp_utc": "2026-10-06T15:00:04.000Z",
+        "source_component": "executor",
+        "event_type": "execution_result",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "request_fingerprint": "0d86dd66a58a17e47adb302fb7c4925a4e9543772dbc67b899b025155cd96262",
+          "execution_status": "SUCCEEDED",
+          "reason_code": "SUCCEEDED"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "8e71a61c94d33e49b0d4c66be118d2968e185bed715356733e01c421ea36e6a9",
+        "event_hash": "bcc12fb5230b43a820cc3484f9133f6b9d1fc24514599cdbc793be8689a81ed8",
+        "received_at_utc": "2026-10-06T15:00:04.001Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "7d28d70e-3792-500c-aa5b-aaac362b2d2b",
+        "sequence_number": 5,
+        "timestamp_utc": "2026-10-06T15:00:05.000Z",
+        "source_component": "verifier",
+        "event_type": "observation",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "method": "independent_file_read",
+          "scope_id": "demo_workspace",
+          "resource_id": "demo_file",
+          "observation_status": "AVAILABLE",
+          "expected_match": false,
+          "reason_code": "EXPECTED_MISMATCH"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "bcc12fb5230b43a820cc3484f9133f6b9d1fc24514599cdbc793be8689a81ed8",
+        "event_hash": "ec9b736aaaa89e161151d01c45aaf491c406e51f52ecdeb92c4de9ed12780031",
+        "received_at_utc": "2026-10-06T15:00:05.001Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "5fbe95c8-b82a-5022-a229-4ecc781e98f4",
+        "sequence_number": 6,
+        "timestamp_utc": "2026-10-06T15:00:06.000Z",
+        "source_component": "verifier",
+        "event_type": "verification",
+        "action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa",
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "verdict": "FAILED",
+          "observation_event_id": "7d28d70e-3792-500c-aa5b-aaac362b2d2b",
+          "reason_code": "EXPECTED_MISMATCH"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "ec9b736aaaa89e161151d01c45aaf491c406e51f52ecdeb92c4de9ed12780031",
+        "event_hash": "76d45f66152102b876af9383564a367812888bf5f7468f315e9db40a36c36c26",
+        "received_at_utc": "2026-10-06T15:00:06.001Z"
+      }
+    },
+    {
+      "submission": {
+        "schema_version": "0.2",
+        "session_id": "593ec739-522a-56ea-870b-04af2fde4455",
+        "event_id": "860af2c1-ad3d-5459-89c1-2787a3b845c1",
+        "sequence_number": 7,
+        "timestamp_utc": "2026-10-06T15:00:07.000Z",
+        "source_component": "harness",
+        "event_type": "session_end",
+        "action_id": null,
+        "actor_id": "student_demo",
+        "agent_id": "scripted_demo",
+        "payload": {
+          "run_status": "COMPLETE",
+          "reason_code": "ALL_EVIDENCE_RECORDED",
+          "last_action_id": "20f5e02c-091f-55fe-a88a-02f97872b7aa"
+        },
+        "privacy": {
+          "data_classification": "synthetic",
+          "redacted_fields": []
+        }
+      },
+      "metadata": {
+        "canonicalization_version": "py-json-v1",
+        "previous_hash": "76d45f66152102b876af9383564a367812888bf5f7468f315e9db40a36c36c26",
+        "event_hash": "84468157afa1c097637bc73fbc16ee3694f492c5a352a8f4bdbbbb1201c2e5a2",
+        "received_at_utc": "2026-10-06T15:00:07.001Z"
+      }
+    }
+  ]
+}

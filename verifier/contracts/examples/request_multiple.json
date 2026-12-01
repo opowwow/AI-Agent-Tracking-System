@@ -1,0 +1,16 @@
+[
+  {
+    "tool": "write_file",
+    "resource_id": "demo_file",
+    "arguments": {
+      "content": "status=complete\n"
+    }
+  },
+  {
+    "tool": "write_file",
+    "resource_id": "demo_file",
+    "arguments": {
+      "content": "status=complete\n"
+    }
+  }
+]

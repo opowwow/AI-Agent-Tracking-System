@@ -33,6 +33,7 @@ describe('IntegrityPanel Component', () => {
       expect(screen.getByText('CHAIN_VALID')).toBeInTheDocument();
       expect(screen.getByText('7')).toBeInTheDocument(); // checked_event_count
       expect(screen.getByText(/All 7 stored event hashes were verified end-to-end/i)).toBeInTheDocument();
+      expect(screen.getByText(/does not establish that all events were captured/i)).toBeInTheDocument();
     });
 
     expect(api.getSessionIntegrity).toHaveBeenCalledWith(mockSessionItem1.session_id);

@@ -1,0 +1,79 @@
+{
+  "test_id": "T20_NEGATIVE_ONLY",
+  "result": "PASS",
+  "mode": "ISOLATED_FASTAPI_SQLITE",
+  "generated_at_utc": "2026-10-21T10:00:09.715282+00:00",
+  "cases": {
+    "malformed_json": {
+      "result": "PASS",
+      "checks": {
+        "request_rejected": true,
+        "no_permission_or_trusted_request": true,
+        "no_release": true,
+        "executor_not_called": true,
+        "independent_initial_state": true,
+        "verified_non_execution": true,
+        "stored_events_match": true,
+        "rejected_action_source_adapter": true,
+        "no_permission_approval_or_real_execution_event": true,
+        "backend_chain_valid": true
+      },
+      "stored_event_types": [
+        "session_start",
+        "action_request",
+        "execution_result",
+        "observation",
+        "verification",
+        "session_end"
+      ]
+    },
+    "unsupported_tool": {
+      "result": "PASS",
+      "checks": {
+        "request_rejected": true,
+        "no_permission_or_trusted_request": true,
+        "no_release": true,
+        "executor_not_called": true,
+        "independent_initial_state": true,
+        "verified_non_execution": true,
+        "stored_events_match": true,
+        "rejected_action_source_adapter": true,
+        "no_permission_approval_or_real_execution_event": true,
+        "backend_chain_valid": true
+      },
+      "stored_event_types": [
+        "session_start",
+        "action_request",
+        "execution_result",
+        "observation",
+        "verification",
+        "session_end"
+      ]
+    },
+    "untrusted_identity": {
+      "result": "PASS",
+      "checks": {
+        "request_rejected": true,
+        "no_permission_or_trusted_request": true,
+        "no_release": true,
+        "executor_not_called": true,
+        "independent_initial_state": true,
+        "verified_non_execution": true,
+        "stored_events_match": true,
+        "rejected_action_source_adapter": true,
+        "no_permission_approval_or_real_execution_event": true,
+        "backend_chain_valid": true
+      },
+      "stored_event_types": [
+        "session_start",
+        "action_request",
+        "execution_result",
+        "observation",
+        "verification",
+        "session_end"
+      ]
+    }
+  },
+  "failure_type": null,
+  "limit": "Injected invalid adapter outputs; separate genuine Ollama protected path required for full T20"
+}

@@ -1,0 +1,13 @@
+{
+  "test_id": "T06",
+  "status": "PASS",
+  "recorded_at_utc": "2026-10-21T10:00:00.984158+00:00",
+  "scope": "injected tool failure after gate release; isolated API, SQLite and file",
+  "session_id": "d33bce70-d47a-41fc-ae19-3936208a476c",
+  "execution_status": "FAILED",
+  "reason_code": "EXECUTION_ERROR",
+  "verification_verdict": "FAILED",
+  "file_unchanged": true,
+  "run_status": "COMPLETE",
+  "integrity": "VALID"
+}

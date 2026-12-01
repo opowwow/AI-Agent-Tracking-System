@@ -1,0 +1,100 @@
+{
+  "test_id": "T21_BACKEND_ONLY",
+  "backend_result": "PASS",
+  "full_T21_result": "PENDING_DASHBOARD_CHECK",
+  "mode": "ISOLATED_FASTAPI_SQLITE",
+  "generated_at_utc": "2026-10-21T10:00:11.211658+00:00",
+  "cases": {
+    "closed_complete": {
+      "status": "PASS",
+      "checks": {
+        "status_and_closure_independent": true,
+        "verification_distinct_from_run_status": true,
+        "evidence_presence_measured": true,
+        "stored_events_match": true,
+        "no_unrecorded_execution": true,
+        "chain_integrity_independent": true
+      },
+      "run_status": "COMPLETE",
+      "closure_present": true,
+      "verification": "VERIFIED",
+      "evidence_present": true,
+      "integrity": "VALID"
+    },
+    "closed_failed": {
+      "status": "PASS",
+      "checks": {
+        "status_and_closure_independent": true,
+        "verification_distinct_from_run_status": true,
+        "evidence_presence_measured": true,
+        "stored_events_match": true,
+        "no_unrecorded_execution": true,
+        "chain_integrity_independent": true
+      },
+      "run_status": "FAILED",
+      "closure_present": true,
+      "verification": "FAILED",
+      "evidence_present": true,
+      "integrity": "VALID"
+    },
+    "closed_incomplete": {
+      "status": "PASS",
+      "checks": {
+        "status_and_closure_independent": true,
+        "verification_distinct_from_run_status": true,
+        "evidence_presence_measured": true,
+        "stored_events_match": true,
+        "no_unrecorded_execution": true,
+        "chain_integrity_independent": true
+      },
+      "run_status": "INCOMPLETE",
+      "closure_present": true,
+      "verification": null,
+      "evidence_present": false,
+      "integrity": "VALID"
+    },
+    "missing_closure": {
+      "status": "PASS",
+      "checks": {
+        "status_and_closure_independent": true,
+        "verification_distinct_from_run_status": true,
+        "evidence_presence_measured": true,
+        "stored_events_match": true,
+        "no_unrecorded_execution": true,
+        "no_fabricated_session_end": true,
+        "chain_integrity_independent": true
+      },
+      "run_status": null,
+      "closure_present": false,
+      "verification": null,
+      "evidence_present": false,
+      "integrity": "VALID"
+    },
+    "complete_missing_evidence": {
+      "status": "PASS",
+      "checks": {
+        "status_and_closure_independent": true,
+        "verification_distinct_from_run_status": true,
+        "evidence_presence_measured": true,
+        "stored_events_match": true,
+        "no_unrecorded_execution": true,
+        "complete_marker_is_not_evidence": true,
+        "chain_integrity_independent": true
+      },
+      "run_status": "COMPLETE",
+      "closure_present": true,
+      "verification": null,
+      "evidence_present": false,
+      "integrity": "VALID"
+    },
+    "backend_unavailable": {
+      "status": "PASS",
+      "http_status": 503
+    }
+  },
+  "failure_type": null,
+  "limits": [
+    "COMPLETE can coexist with missing observation/verification; this test flags the gap, it does not repair it",
+    "Dashboard display and backend-outage UI behavior not exercised"
+  ]
+}

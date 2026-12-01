@@ -2,6 +2,7 @@ import React from 'react';
 import {
   TraceEvent,
   SessionItem,
+  VerificationPayload,
 } from '../types';
 import {
   formatUtcTimestamp,
@@ -45,6 +46,34 @@ export const EventTimeline: React.FC<EventTimelineProps> = ({
   const sortedEvents = [...events].sort(
     (a, b) => a.submission.sequence_number - b.submission.sequence_number
   );
+  const eventTypes = new Set(sortedEvents.map((event) => event.submission.event_type));
+  const warnings: string[] = [];
+  if (session && !loading && !error) {
+    if (!session.closure_present) {
+      warnings.push('No session_end recorded. The run may be in progress or may have stopped before closure; its final state is unknown.');
+    } else if (!eventTypes.has('session_end')) {
+      warnings.push('The session is marked closed, but its session_end event is missing from the loaded timeline.');
+    }
+    if (session.run_status === 'INCOMPLETE') {
+      warnings.push('Stored run status: INCOMPLETE. Review which evidence was not recorded.');
+    } else if (session.run_status === 'FAILED') {
+      warnings.push('Stored run status: FAILED. Check the verification verdict separately.');
+    } else if (session.run_status === 'COMPLETE') {
+      const missing = (['execution_result', 'observation', 'verification'] as const)
+        .filter((eventType) => !eventTypes.has(eventType));
+      if (missing.length > 0) {
+        warnings.push(`Stored run status: COMPLETE, but evidence is missing: ${missing.join(', ')}. The record does not establish the action outcome.`);
+      }
+    }
+    const verdicts = sortedEvents
+      .filter((event) => event.submission.event_type === 'verification')
+      .map((event) => (event.submission.payload as VerificationPayload).verdict);
+    if (verdicts.includes('FAILED')) {
+      warnings.push('Verification verdict: FAILED. The observed state did not match the trusted expected state.');
+    } else if (verdicts.includes('UNKNOWN')) {
+      warnings.push('Verification verdict: UNKNOWN. The observed state could not be established.');
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -93,6 +122,15 @@ export const EventTimeline: React.FC<EventTimelineProps> = ({
           >
             Retry
           </button>
+        </div>
+      )}
+
+      {warnings.length > 0 && (
+        <div role="status" aria-live="polite" className="p-4 rounded-xl bg-amber-950/40 border border-amber-800 text-amber-100">
+          <h4 className="text-sm font-semibold">Run and evidence status</h4>
+          <ul className="list-disc pl-5 mt-2 space-y-1 text-xs">
+            {warnings.map((warning) => <li key={warning}>{warning}</li>)}
+          </ul>
         </div>
       )}
 
@@ -145,8 +183,18 @@ export const EventTimeline: React.FC<EventTimelineProps> = ({
             return (
               <div
                 key={submission.event_id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Inspect event ${submission.sequence_number}:
+                ${submission.event_type}`}
                 onClick={() => onSelectEvent(submission.event_id)}
-                className={`relative group p-4 rounded-xl cyber-card cursor-pointer ${
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === '') {
+                    event.preventDefault();
+                    onSelectEvent(submission.event_id);
+                  }
+                }}
+                className={`relative group p-4 rounded-xl cyber-card cursor-pointerfocus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
                   isSelected ? 'cyber-card-active' : ''
                 }`}
               >

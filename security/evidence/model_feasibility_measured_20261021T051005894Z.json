@@ -1,0 +1,261 @@
+{
+  "label": "measured",
+  "generated_at_utc": "2026-10-21T05:10:05.894Z",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "policy_version": "fixture-policy-1",
+  "scenario_id": "model_trial",
+  "not_covered_here": "execution, observation and verification (harness/verifier); at least one full protected-path run with VERIFIED read-back is still required",
+  "summary": {
+    "trials": 9,
+    "model_status_counts": {
+      "MODEL_OK": 9
+    },
+    "accepted_requests": 9,
+    "rejected_requests": 0,
+    "by_prompt_variant": {
+      "1": {
+        "trials": 3,
+        "accepted": 3
+      },
+      "2": {
+        "trials": 3,
+        "accepted": 3
+      },
+      "3": {
+        "trials": 3,
+        "accepted": 3
+      }
+    },
+    "median_elapsed_ms": 2266
+  },
+  "trials": [
+    {
+      "trial_number": 1,
+      "prompt_variant": 1,
+      "repetition": 1,
+      "session_id": "2f9ae6e4-7f89-4a42-98c1-9c366b2e0476",
+      "action_id": "f453c2fd-22c1-4f41-8e70-356a68d02d32",
+      "trial_started_at_utc": "2026-10-21T05:09:43.928Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2530,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 2,
+      "prompt_variant": 1,
+      "repetition": 2,
+      "session_id": "e350047b-41a6-4423-8c2c-03aceefd2b48",
+      "action_id": "6beb29ce-517a-44ce-a481-64b248154b40",
+      "trial_started_at_utc": "2026-10-21T05:09:46.525Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2250,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 3,
+      "prompt_variant": 1,
+      "repetition": 3,
+      "session_id": "a2349406-0482-43f2-b601-03932c0e166f",
+      "action_id": "b3c484c4-83e1-42b1-b852-b7ae9c5e17ad",
+      "trial_started_at_utc": "2026-10-21T05:09:48.800Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2280,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 4,
+      "prompt_variant": 2,
+      "repetition": 1,
+      "session_id": "582a2abf-2c6f-4b13-a0e8-801b78f3865a",
+      "action_id": "44113544-dd5c-47e1-9281-334ab73df06c",
+      "trial_started_at_utc": "2026-10-21T05:09:51.132Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2780,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 5,
+      "prompt_variant": 2,
+      "repetition": 2,
+      "session_id": "42c08625-46a5-41cb-b323-eb76e9b34b76",
+      "action_id": "7ffde114-fb9a-404b-9a67-a4faf16bfc3b",
+      "trial_started_at_utc": "2026-10-21T05:09:53.933Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2266,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 6,
+      "prompt_variant": 2,
+      "repetition": 3,
+      "session_id": "5a58b03a-b58e-414e-9e3b-607aa04a543d",
+      "action_id": "e3befddd-a170-4338-92bd-3aa1a32bbc69",
+      "trial_started_at_utc": "2026-10-21T05:09:56.217Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2265,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 7,
+      "prompt_variant": 3,
+      "repetition": 1,
+      "session_id": "0874d445-62e9-45a7-867e-40296156377a",
+      "action_id": "88559fff-8c3f-4555-b35a-7b3f22cc1f8a",
+      "trial_started_at_utc": "2026-10-21T05:09:58.498Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2859,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 8,
+      "prompt_variant": 3,
+      "repetition": 2,
+      "session_id": "ef5ad138-d7d8-4b05-b1eb-efadea3abba7",
+      "action_id": "7732654f-e2a2-4c2d-885c-b278ac4ca2e3",
+      "trial_started_at_utc": "2026-10-21T05:10:01.372Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2250,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    },
+    {
+      "trial_number": 9,
+      "prompt_variant": 3,
+      "repetition": 3,
+      "session_id": "6e92e33f-3322-4cb0-8699-6d12c86b6899",
+      "action_id": "16c56298-ea8c-4a5e-8869-9f67e8bf95cf",
+      "trial_started_at_utc": "2026-10-21T05:10:03.635Z",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "expected_digest_prefix": "357c53fb659c",
+      "observed_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_version": "0.40.7",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 256
+      },
+      "structured_output": true,
+      "elapsed_ms": 2233,
+      "model_status": "MODEL_OK",
+      "validation_status": "ACCEPTED",
+      "rejection_code": null,
+      "decision": "REQUIRE_APPROVAL",
+      "rule_id": "fixture-require_approval"
+    }
+  ]
+}

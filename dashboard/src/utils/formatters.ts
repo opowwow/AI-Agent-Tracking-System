@@ -157,7 +157,7 @@ export function getRunStatusBadge(status: RunStatus | null, closed: boolean): {
 } {
   if (!closed) {
     return {
-      label: 'ACTIVE / OPEN',
+        label: 'NO CLOSURE',
       badgeClass: 'bg-cyan-950/60 text-cyan-400 border-cyan-800',
     };
   }
