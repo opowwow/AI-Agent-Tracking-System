@@ -452,3 +452,7 @@ def check_integrity(session_id: str):
         "checked_event_count": checked,
         "reason_code": "CHAIN_VALID",
     }
+# Connect the interactive demo page to the backend
+from demo_controller import install as install_demo_controller
+
+install_demo_controller(app)

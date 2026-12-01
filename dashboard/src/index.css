@@ -3,18 +3,25 @@
 @tailwind utilities;
 
 @layer base {
+
   body {
     background-color: #070a0f;
     color: #e2e8f0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, sans-serif;
   }
 
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code',
+      ui-monospace, SFMono-Regular, monospace;
   }
+
 }
 
-/* Custom cyber scrollbar */
+/* Scrollbar appearance */
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -33,7 +40,8 @@
   background: #2c3e5d;
 }
 
-/* Cyber card glow effects */
+/* Dashboard cards */
+
 .cyber-card {
   background: #0d131d;
   border: 1px solid #1e2d44;
@@ -60,4 +68,78 @@
 .hash-preview {
   font-family: 'JetBrains Mono', monospace;
   letter-spacing: -0.025em;
+}
+
+/* Final presentation readability */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Use a normal font for regular interface text */
+
+.font-mono:not(pre):not(code):not(.hash-preview) {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Increase the size of smaller text */
+
+.text-xs {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.text-sm {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+[class~="text-[11px]"] {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+[class~="text-[10px]"],
+[class~="text-[9px]"] {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Improve text contrast */
+
+.text-slate-500 {
+  color: #a8b8cc;
+}
+
+.text-slate-400 {
+  color: #bdcadd;
+}
+
+/* Make navigation controls easier to use */
+
+header button,
+header a {
+  min-height: 36px;
+}
+
+/* Improve keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+/* Preserve readable formatting for technical information */
+
+pre,
+code,
+.hash-preview {
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
 }

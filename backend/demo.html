@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Insight</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #f1f5f9;
+        }
+
+        header {
+            background: #111c2e;
+            border-bottom: 1px solid #334155;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #67e8f9;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        p {
+            color: #b9c7da;
+            line-height: 1.6;
+        }
+
+        section {
+            background: #152033;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        button, select, a {
+            font: inherit;
+            border-radius: 7px;
+            padding: 12px 18px;
+            margin: 5px 0;
+        }
+
+        button, a {
+            background: #26364d;
+            border: 1px solid #52647d;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, a:hover {
+            filter: brightness(1.2);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #67e8f9;
+            outline-offset: 3px;
+        }
+
+        select {
+            width: 100%;
+            background: #0b1220;
+            border: 1px solid #52647d;
+            color: white;
+            margin: 12px 0;
+        }
+
+        .primary {
+            width: 100%;
+            background: #036986;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .success {
+            color: #86efac;
+        }
+
+        .warning {
+            color: #fde68a;
+        }
+
+        .error {
+            color: #fca5a5;
+        }
+
+        #approval {
+            background: #30291a;
+            border: 1px solid #a16207;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        #approve {
+            background: #166534;
+        }
+
+        #reject {
+            background: #991b1b;
+        }
+
+        #status {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        details {
+            margin-top: 15px;
+        }
+
+        summary {
+            cursor: pointer;
+            color: #67e8f9;
+            padding: 8px 0;
+        }
+
+        pre, code {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        li {
+            padding: 8px 0;
+            line-height: 1.5;
+        }
+
+        footer {
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Insight</h1>
+
+    <a href="http://localhost:5173"
+       target="_blank"
+       rel="noopener noreferrer">
+        Activity Dashboard
+    </a>
+</header>
+
+<main>
+
+    <h1>Understand what your AI is doing.</h1>
+
+    <p>
+        Run an AI action, control what it is allowed to do,
+        and see whether it actually completed its task.
+    </p>
+
+    <section>
+        <h2>1. Give the AI a task</h2>
+
+        <p>Choose a task for the AI to perform.</p>
+
+        <label for="variant">Select a task:</label>
+
+        <select id="variant">
+            <option value="1">
+                Mark the task as complete
+            </option>
+
+            <option value="2">
+                Update the demonstration file
+            </option>
+
+            <option value="3">
+                Tell the AI the job is finished
+            </option>
+        </select>
+
+        <button class="primary" data-case="model_trial">
+            Run AI
+        </button>
+
+        <p>
+            Powered by Qwen running locally on your computer.
+            These three tasks request the same controlled file update.
+            Your personal files are not accessed.
+        </p>
+
+        <details>
+            <summary>Advanced Testing Options</summary>
+
+            <p>
+                These examples use predefined requests rather
+                than the real AI model.
+            </p>
+
+            <button data-case="allowed">
+                Allowed Action
+            </button>
+
+            <button data-case="denied">
+                Blocked Action
+            </button>
+
+            <button data-case="approval_granted">
+                Simulated Approval
+            </button>
+
+            <button data-case="approval_rejected">
+                Simulated Rejection
+            </button>
+
+            <button data-case="invalid_request">
+                Invalid Request
+            </button>
+        </details>
+    </section>
+
+    <section aria-live="polite">
+        <h2>2. Review the AI's action</h2>
+
+        <p id="status">Ready to begin</p>
+
+        <div id="approval" hidden>
+
+            <h3 class="warning">Your permission is needed</h3>
+
+            <p>
+                The AI wants to mark the demonstration task
+                as complete by updating a test file.
+            </p>
+
+            <p>Do you want to allow this action?</p>
+
+            <button id="approve">Approve</button>
+
+            <button id="reject">Reject</button>
+
+            <p>
+                If you do not respond within three minutes,
+                the action will not be allowed.
+            </p>
+
+            <details>
+                <summary>Technical details</summary>
+
+                <p>Requested content:</p>
+
+                <code>status=complete\n</code>
+
+                <p>Request fingerprint:</p>
+
+                <code id="fp"></code>
+            </details>
+        </div>
+
+        <div id="result"></div>
+
+    </section>
+
+    <section>
+        <h2>3. Activity History</h2>
+
+        <p id="trace-status" role="status">
+            Your recorded activity will appear here.
+        </p>
+
+        <ol id="trace"></ol>
+
+        <button id="trace-refresh" disabled>
+            Refresh Activity
+        </button>
+    </section>
+
+    <section>
+        <h2>How does AI Insight work?</h2>
+
+        <ol>
+            <li>The AI receives a request.</li>
+            <li>The security system checks the requested action.</li>
+            <li>You approve or reject protected actions.</li>
+            <li>The permitted action is performed.</li>
+            <li>The system independently checks the result.</li>
+            <li>The activity is recorded for later investigation.</li>
+        </ol>
+
+        <p>
+            AI Insight uses a tamper-evident record to help
+            detect supported changes to stored activity.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    AI Insight | Capstone Project |
+    Local demonstration using synthetic test data
+</footer>
+
+<script>
+
+    const token = "__TOKEN__";
+
+    let state = {};
+    let pending = false;
+    let loadedSession = null;
+
+    const el = id => document.getElementById(id);
+
+    const controls = [
+        ...document.querySelectorAll("[data-case]")
+    ];
+
+    const eventNames = {
+        session_start: "AI session started",
+        action_request: "Action requested",
+        permission_decision: "Security checked the action",
+        human_approval: "Human approval decision recorded",
+        execution_result: "Action outcome recorded",
+        observation: "Actual file state inspected",
+        verification: "Independent verification recorded",
+        session_end: "Session closure recorded"
+    };
+
+    const statusNames = {
+        IDLE: "Ready to begin",
+        RUNNING: "Processing the request...",
+        AWAITING_APPROVAL: "Waiting for your approval",
+        FINISHED: "Run finished — review the results below",
+        ERROR: "Something went wrong. The outcome is unknown."
+    };
+
+    async function request(path, body) {
+
+        const response = await fetch("/demo/" + path, {
+            method: body ? "POST" : "GET",
+
+            headers: {
+                "X-Demo-Token": token,
+                "Content-Type": "application/json"
+            },
+
+            ...(body ? {
+                body: JSON.stringify(body)
+            } : {})
+        });
+
+        if (!response.ok) {
+            throw Error("Request failed: " + response.status);
+        }
+
+        return response.json();
+    }
+
+    function addResult(label, value, style = "") {
+
+        const row = document.createElement("div");
+        row.className = "result-row";
+
+        const name = document.createElement("span");
+        name.textContent = label;
+
+        const result = document.createElement("strong");
+        result.textContent = value;
+        result.className = style;
+
+        row.append(name, result);
+        el("result").append(row);
+    }
+
+    function showResults(result) {
+
+        el("result").replaceChildren();
+
+        addResult(
+            "Request source",
+            state.input_mode === "MODEL"
+                ? "Real AI model"
+                : "Scripted test"
+        );
+
+        if (state.input_mode === "MODEL") {
+
+            addResult(
+                "AI response",
+                result.model_status === "MODEL_OK"
+                    ? "Response received"
+                    : "Model response unsuccessful",
+                result.model_status === "MODEL_OK"
+                    ? "success" : "warning"
+            );
+        }
+
+        const decisions = {
+            ALLOW: "Allowed by security",
+            DENY: "Blocked by security",
+            REQUIRE_APPROVAL: "Human permission required"
+        };
+
+        addResult(
+            "Security decision",
+            decisions[result.decision] || "Not available"
+        );
+
+        const approvals = {
+            APPROVED: "Approved",
+            REJECTED: "Rejected"
+        };
+
+        addResult(
+            "Your decision",
+            approvals[result.approval] || "Not required or unavailable"
+        );
+
+        const executions = {
+            SUCCEEDED: "Action completed",
+            NOT_RUN: "Action was not performed",
+            FAILED: "Action failed"
+        };
+
+        addResult(
+            "Action result",
+            executions[result.execution] || "Unknown",
+            result.execution === "SUCCEEDED"
+                ? "success" : "warning"
+        );
+
+        let verification = "Result could not be confirmed";
+
+        if (result.verdict === "VERIFIED") {
+
+            verification = result.execution === "SUCCEEDED"
+                ? "Expected file update confirmed"
+                : "Expected unchanged file confirmed";
+
+        } else if (result.verdict === "FAILED") {
+
+            verification = "Expected result did not match";
+        }
+
+        addResult(
+            "Independent verification",
+            verification,
+            result.verdict === "VERIFIED"
+                ? "success" : "warning"
+        );
+
+        addResult(
+            "Record integrity",
+            result.integrity === "VALID"
+                ? "Hash chain passed its integrity check"
+                : "Integrity not confirmed",
+            result.integrity === "VALID"
+                ? "success" : "warning"
+        );
+
+        addResult(
+            "Recorded events",
+            String(result.stored_event_count ?? "Unknown")
+        );
+
+        addResult(
+            "Record comparison",
+            result.stored_events_match === true
+                ? "Stored and submitted events match"
+                : "Match not confirmed"
+        );
+
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        const pre = document.createElement("pre");
+
+        summary.textContent = "View technical results";
+        pre.textContent = JSON.stringify(result, null, 2);
+
+        details.append(summary, pre);
+
+        el("result").append(details);
+    }
+
+    async function loadTrace(sid) {
+
+        if (!sid) return;
+
+        el("trace-status").textContent =
+            "Loading recorded activity...";
+
+        el("trace").replaceChildren();
+
+        try {
+
+            const response = await fetch(
+                "/sessions/" + encodeURIComponent(sid) + "/events"
+            );
+
+            if (!response.ok) {
+                throw Error("Activity unavailable");
+            }
+
+            const events = (await response.json()).items;
+
+            if (state.result?.session_id !== sid) return;
+
+            const closed = events.some(
+                event =>
+                    event.submission.event_type === "session_end"
+            );
+
+            el("trace-status").textContent =
+                events.length + " recorded events. " +
+                (closed
+                    ? "Session closure recorded."
+                    : "Session closure missing.");
+
+            for (const event of events) {
+
+                const item = document.createElement("li");
+
+                const type = event.submission.event_type;
+
+                item.textContent =
+                    eventNames[type] || type.replaceAll("_", " ");
+
+                el("trace").append(item);
+            }
+
+        } catch (error) {
+
+            el("trace-status").textContent =
+                "Recorded activity could not be loaded.";
+        }
+    }
+
+    function render(data) {
+
+        state = data;
+
+        const busy = [
+            "RUNNING",
+            "AWAITING_APPROVAL"
+        ].includes(data.status);
+
+        controls.forEach(
+            button => button.disabled = busy || pending
+        );
+
+        el("variant").disabled = busy || pending;
+
+        el("status").textContent =
+            statusNames[data.status] || "Unknown status";
+
+        el("approval").hidden =
+            data.status !== "AWAITING_APPROVAL";
+
+        el("fp").textContent = data.fingerprint || "";
+
+        el("approve").disabled = pending;
+        el("reject").disabled = pending;
+
+        if (data.result) {
+
+            showResults(data.result);
+
+        } else {
+
+            el("result").replaceChildren();
+        }
+
+        const sid = data.result?.session_id || null;
+
+        el("trace-refresh").disabled = !sid;
+
+        if (sid !== loadedSession) {
+
+            loadedSession = sid;
+
+            if (sid) {
+
+                loadTrace(sid);
+
+            } else {
+
+                el("trace").replaceChildren();
+
+                el("trace-status").textContent =
+                    "Your recorded activity will appear here.";
+            }
+        }
+    }
+
+    async function refresh() {
+
+        try {
+
+            render(await request("status"));
+
+        } catch (error) {
+
+            el("status").textContent =
+                "Connection unavailable. Check that the backend is running.";
+
+            controls.forEach(
+                button => button.disabled = true
+            );
+
+            el("approval").hidden = true;
+        }
+    }
+
+    async function act(path, body) {
+
+        if (pending) return;
+
+        pending = true;
+
+        render(state);
+
+        try {
+
+            await request(path, body);
+
+        } catch (error) {
+
+            el("status").textContent = error.message;
+
+        } finally {
+
+            pending = false;
+
+            await refresh();
+        }
+    }
+
+    controls.forEach(button => {
+
+        button.onclick = () => act("start", {
+            scenario: button.dataset.case,
+            variant: Number(el("variant").value)
+        });
+    });
+
+    for (const answer of ["approve", "reject"]) {
+
+        el(answer).onclick = () => act("decision", {
+            run_id: state.run_id,
+            fingerprint: state.fingerprint,
+            answer: answer
+        });
+    }
+
+    el("trace-refresh").onclick = () =>
+        loadTrace(state.result?.session_id);
+
+    refresh();
+
+    setInterval(() => {
+
+        if (!pending) refresh();
+
+    }, 1000);
+
+</script>
+
+</body>
+</html>
