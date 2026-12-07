@@ -36,8 +36,6 @@ from auth import (
 
     register_user,
 
-    require_browser_auth,
-
     require_user,
 
 )
@@ -620,9 +618,7 @@ async def save_event(request: Request):
 
 @app.get("/sessions")
 
-def get_sessions(request: Request):
-
-    require_browser_auth(request)
+def get_sessions():
 
     connection = None
 
@@ -688,9 +684,7 @@ def get_sessions(request: Request):
 
 @app.get("/sessions/{session_id}/events")
 
-def get_session_events(session_id: str, request: Request):
-
-    require_browser_auth(request)
+def get_session_events(session_id: str):
 
     connection = None
 
@@ -768,9 +762,7 @@ def get_session_events(session_id: str, request: Request):
 
 @app.get("/events/{event_id}")
 
-def get_event(event_id: str, request: Request):
-
-    require_browser_auth(request)
+def get_event(event_id: str):
 
     connection = None
 
@@ -826,9 +818,7 @@ def get_event(event_id: str, request: Request):
 
 @app.get("/sessions/{session_id}/integrity")
 
-def check_integrity(session_id: str, request: Request):
-
-    require_browser_auth(request)
+def check_integrity(session_id: str):
 
     connection = None
 
