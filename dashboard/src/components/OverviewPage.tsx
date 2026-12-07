@@ -184,17 +184,17 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
 
 
-          <div className="pt-3 flex justify-center">
+          <div className="pt-4 flex justify-center">
 
             <a
 
               href={`${api.getBaseUrl()}/demo`}
 
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-base shadow-lg shadow-cyan-500/20 transition-colors"
+              className="w-28 h-28 rounded-full flex flex-col items-center justify-center gap-1.5 bg-cyan-700 bg-gradient-to-br from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-cyan-500/25 ring-4 ring-cyan-500/20 hover:scale-105 transition-all"
 
             >
 
-              <Play className="w-4 h-4 fill-current" />
+              <Play className="w-7 h-7 fill-current ml-0.5" />
 
               <span>Run AI</span>
 
