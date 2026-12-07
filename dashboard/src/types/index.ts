@@ -320,3 +320,35 @@ export interface ApiErrorResponse {
 
 }
 
+
+
+export interface AuthUser {
+
+    id: number;
+
+    username: string;
+
+    display_name: string;
+
+    role: string;
+
+}
+
+
+
+export interface AuthResponse {
+
+    token: string;
+
+    user: AuthUser;
+
+}
+
+
+
+export interface AuthMeResponse {
+
+    user: AuthUser;
+
+}
+

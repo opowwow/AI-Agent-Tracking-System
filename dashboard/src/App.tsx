@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 
-import { api, ApiClientError } from './api/client';
+import { api, ApiClientError, getAuthToken, UNAUTHORIZED_EVENT } from './api/client';
 
-import { SessionItem, TraceEvent, IntegrityResponse } from './types';
+import { SessionItem, TraceEvent, IntegrityResponse, AuthUser } from './types';
 
 import { OverviewPage } from './components/OverviewPage';
 
@@ -15,6 +15,8 @@ import { IntegrityPanel } from './components/IntegrityPanel';
 import { EventInspector } from './components/EventInspector';
 
 import { ThemeToggle } from './components/ThemeToggle';
+
+import { AuthGate } from './components/AuthGate';
 
 import {
 
@@ -29,6 +31,10 @@ import {
   RefreshCw,
 
   Lock,
+
+  LogOut,
+
+  User,
 
 } from 'lucide-react';
 
@@ -70,6 +76,12 @@ export const App: React.FC = () => {
 
 
 
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+
+  const [checkingAuth, setCheckingAuth] = useState<boolean>(() => Boolean(getAuthToken()));
+
+
+
   const [sessions, setSessions] = useState<SessionItem[]>([]);
 
   const [selectedSession, setSelectedSession] = useState<SessionItem | null>(null);
@@ -77,6 +89,94 @@ export const App: React.FC = () => {
   const [events, setEvents] = useState<TraceEvent[]>([]);
 
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+
+
+
+  useEffect(() => {
+
+    const token = getAuthToken();
+
+    if (!token) {
+
+      setCheckingAuth(false);
+
+      return;
+
+    }
+
+
+
+    let cancelled = false;
+
+    api
+
+      .getCurrentUser()
+
+      .then((user) => {
+
+        if (!cancelled) {
+
+          setAuthUser(user);
+
+        }
+
+      })
+
+      .catch(() => {
+
+        if (!cancelled) {
+
+          setAuthUser(null);
+
+        }
+
+      })
+
+      .finally(() => {
+
+        if (!cancelled) {
+
+          setCheckingAuth(false);
+
+        }
+
+      });
+
+
+
+    return () => {
+
+      cancelled = true;
+
+    };
+
+  }, []);
+
+
+
+  useEffect(() => {
+
+    const onUnauthorized = () => {
+
+      setAuthUser(null);
+
+      setSessions([]);
+
+      setSelectedSession(null);
+
+      setEvents([]);
+
+      setQuickIntegrity(null);
+
+    };
+
+
+
+    window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+
+    return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
+
+  }, []);
 
 
 
@@ -308,15 +408,19 @@ export const App: React.FC = () => {
 
   useEffect(() => {
 
-    fetchSessions();
+    if (authUser) {
 
-  }, [fetchSessions]);
+      fetchSessions();
+
+    }
+
+  }, [authUser, fetchSessions]);
 
 
 
   useEffect(() => {
 
-    if (selectedSession?.session_id) {
+    if (authUser && selectedSession?.session_id) {
 
       fetchEventsForSession(selectedSession.session_id);
 
@@ -328,7 +432,7 @@ export const App: React.FC = () => {
 
     }
 
-  }, [selectedSession?.session_id, fetchEventsForSession]);
+  }, [authUser, selectedSession?.session_id, fetchEventsForSession]);
 
 
 
@@ -365,6 +469,48 @@ export const App: React.FC = () => {
     }
 
   };
+
+
+
+  const handleLogout = async () => {
+
+    await api.logout();
+
+    setAuthUser(null);
+
+    setSessions([]);
+
+    setSelectedSession(null);
+
+    setEvents([]);
+
+    setQuickIntegrity(null);
+
+  };
+
+
+
+  if (checkingAuth) {
+
+    return (
+
+      <div className="min-h-screen flex items-center justify-center bg-cyber-950 text-slate-300 text-sm">
+
+        Checking session...
+
+      </div>
+
+    );
+
+  }
+
+
+
+  if (!authUser) {
+
+    return <AuthGate onAuthenticated={(user) => setAuthUser(user)} />;
+
+  }
 
 
 
@@ -587,6 +733,40 @@ export const App: React.FC = () => {
               />
 
 
+
+            </button>
+
+
+
+            <div className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-cyber-850 border border-cyber-750 text-xs font-mono text-slate-200">
+
+              <User className="w-3.5 h-3.5 text-cyan-400" />
+
+              <span className="text-[11px] font-semibold">
+
+                {authUser.display_name || authUser.username}
+
+              </span>
+
+            </div>
+
+
+
+            <button
+
+              type="button"
+
+              onClick={handleLogout}
+
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyber-800 hover:bg-cyber-700 text-slate-300 hover:text-white border border-cyber-700 text-xs font-semibold transition-colors"
+
+              title="Sign out"
+
+            >
+
+              <LogOut className="w-3.5 h-3.5" />
+
+              <span>Sign Out</span>
 
             </button>
 

@@ -48,10 +48,16 @@ def test_register_duplicate_and_bad_password(client):
     assert bad.json()["error"]["code"] == "INVALID_CREDENTIALS"
 
 
-def test_dashboard_sessions_endpoint_accessible_without_auth(client):
-    res = client.get("/sessions", headers={"Origin": "http://localhost:5173"})
-    assert res.status_code == 200
-    assert res.json() == {"items": []}
+def test_browser_sessions_endpoint_requires_auth(client):
+    unauth = client.get("/sessions", headers={"Origin": "http://localhost:5173"})
+    assert unauth.status_code == 401
 
-    me_unauth = client.get("/auth/me")
-    assert me_unauth.status_code == 401
+    login = client.post("/auth/login", json={"username": "admin", "password": "admin123"})
+    token = login.json()["token"]
+
+    authed = client.get(
+        "/sessions",
+        headers={"Origin": "http://localhost:5173", "Authorization": f"Bearer {token}"},
+    )
+    assert authed.status_code == 200
+    assert authed.json() == {"items": []}
