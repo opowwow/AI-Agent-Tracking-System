@@ -101,12 +101,10 @@ def install(app):
     @app.get("/demo", response_class=HTMLResponse)
     def page(request: Request):
         authorize(request)
-        dashboard_url = "/" if os.environ.get("AI_INSIGHT_SERVE_DASHBOARD") == "1" else "http://localhost:5173"
         html = (
             (ROOT / "backend" / "demo.html")
             .read_text(encoding="utf-8")
             .replace("__TOKEN__", token)
-            .replace("__DASHBOARD_URL__", dashboard_url)
         )
         return HTMLResponse(html, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY"})
 

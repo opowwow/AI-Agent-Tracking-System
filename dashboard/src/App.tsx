@@ -450,20 +450,6 @@ export const App: React.FC = () => {
 
 
 
-            <a
-
-              href={`${api.getBaseUrl()}/demo`}
-
-              className="px-4 py-2 rounded-lg bg-cyan-700 hover:bg-cyan-600 text-white font-semibold text-sm"
-
-            >
-
-              Run AI
-
-            </a>
-
-
-
             {selectedSession && (
 
 
