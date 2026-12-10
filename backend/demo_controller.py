@@ -11,6 +11,8 @@ from fastapi import HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict
 
+from auth import require_user
+
 ROOT = Path(__file__).resolve().parent.parent
 ORIGINS = {"http://127.0.0.1:8000", "http://localhost:8000"}
 
@@ -42,12 +44,21 @@ def install(app):
     active = {"answer": "reject"}
 
     def authorize(request, mutation=False):
-        if request.client.host not in ("127.0.0.1", "::1") or request.headers.get("host") not in ("127.0.0.1:8000", "localhost:8000"):
-            raise HTTPException(403, "Local demo only")
+        allow_remote = os.environ.get("AI_INSIGHT_ALLOW_REMOTE") == "1"
+        if not allow_remote:
+            if request.client.host not in ("127.0.0.1", "::1") or request.headers.get("host") not in ("127.0.0.1:8000", "localhost:8000"):
+                raise HTTPException(403, "Local demo only")
         if request.headers.get("x-demo-token") != token and mutation:
             raise HTTPException(403, "Invalid demo token")
-        if mutation and request.headers.get("origin") not in ORIGINS:
-            raise HTTPException(403, "Local demo origin required")
+        if mutation:
+            origin = request.headers.get("origin")
+            if allow_remote:
+                host = request.headers.get("host")
+                allowed_origins = ORIGINS | ({f"http://{host}", f"https://{host}"} if host else set())
+                if origin and origin not in allowed_origins:
+                    raise HTTPException(403, "Origin mismatch")
+            elif origin not in ORIGINS:
+                raise HTTPException(403, "Local demo origin required")
 
     def wait_for_approval(fingerprint):
         with lock:
@@ -90,11 +101,17 @@ def install(app):
     @app.get("/demo", response_class=HTMLResponse)
     def page(request: Request):
         authorize(request)
-        return HTMLResponse((ROOT / "backend" / "demo.html").read_text(encoding="utf-8").replace("__TOKEN__", token), headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY"})
+        html = (
+            (ROOT / "backend" / "demo.html")
+            .read_text(encoding="utf-8")
+            .replace("__TOKEN__", token)
+        )
+        return HTMLResponse(html, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY"})
 
     @app.get("/demo/status")
     def status(request: Request):
         authorize(request)
+        require_user(request)
         if request.headers.get("x-demo-token") != token:
             raise HTTPException(403, "Invalid demo token")
         with lock:
@@ -103,6 +120,7 @@ def install(app):
     @app.post("/demo/start", status_code=202)
     def start(spec: Start, request: Request):
         authorize(request, True)
+        require_user(request)
         with lock:
             if state["status"] in ("RUNNING", "AWAITING_APPROVAL"):
                 raise HTTPException(409, "A demo is already running")
@@ -115,6 +133,7 @@ def install(app):
     @app.post("/demo/decision")
     def decision(spec: Decision, request: Request):
         authorize(request, True)
+        require_user(request)
         with lock:
             if state["status"] != "AWAITING_APPROVAL" or spec.run_id != state.get("run_id") or spec.fingerprint != state.get("fingerprint") or choice.is_set() or time.monotonic() >= active["deadline"]:
                 raise HTTPException(409, "Approval is no longer pending")
