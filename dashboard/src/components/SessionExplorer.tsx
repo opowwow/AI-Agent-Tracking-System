@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
 import { SessionItem } from '../types';
-import { formatUtcTimestamp, getRunStatusBadge } from '../utils/formatters';
-import {
-  Search,
-  AlertTriangle,
-  Clock,
-  RefreshCw,
-  FolderOpen,
-  ChevronRight,
-} from 'lucide-react';
 
 interface SessionExplorerProps {
   sessions: SessionItem[];
@@ -19,6 +10,40 @@ interface SessionExplorerProps {
   onRefresh: () => void;
 }
 
+function sessionName(scenario: string) {
+  const names: Record<string, string> = {
+    allowed: 'Allowed action',
+    denied: 'Blocked action',
+    approval_granted: 'Approval granted',
+    approval_rejected: 'Approval rejected',
+    model_trial: 'Real AI request',
+    invalid_request: 'Invalid request',
+    unknown_scenario: 'Unknown request',
+  };
+
+ return names[scenario] || scenario.replace(/_/g, ' ');
+}
+
+function sessionStatus(session: SessionItem) {
+  if (!session.closure_present) {
+    return 'Ending not recorded';
+  }
+
+  if (session.run_status === 'COMPLETE') {
+    return 'Reported finished';
+  }
+
+  if (session.run_status === 'FAILED') {
+    return 'Run failed';
+  }
+
+  if (session.run_status === 'INCOMPLETE') {
+    return 'Incomplete';
+  }
+
+  return 'Outcome unknown';
+}
+
 export const SessionExplorer: React.FC<SessionExplorerProps> = ({
   sessions,
   selectedSessionId,
@@ -27,195 +52,181 @@ export const SessionExplorer: React.FC<SessionExplorerProps> = ({
   onSelectSession,
   onRefresh,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<'ALL' | 'COMPLETE' | 'OPEN' | 'FAILED'>('ALL');
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('ALL');
+  const [source, setSource] = useState('ALL');
 
-  // Filter & Search logic
-  const filteredSessions = sessions.filter((session) => {
-    const matchesSearch =
-      session.scenario_id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      session.session_id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      session.input_mode.toLowerCase().includes(searchQuery.toLowerCase());
+  const filtered = [...sessions]
+    .filter(session => {
+      const text = [
+        sessionName(session.scenario_id),
+        session.scenario_id,
+        session.session_id,
+        session.input_mode,
+        session.input_mode === 'MODEL' ? 'Real AI' : 'Scripted test',
+      ].join(' ').toLowerCase();
 
-    if (!matchesSearch) return false;
+      if (!text.includes(search.toLowerCase())) return false;
 
-    if (filterMode === 'COMPLETE') return session.run_status === 'COMPLETE';
-    if (filterMode === 'OPEN') return !session.closure_present;
-    if (filterMode === 'FAILED') return session.run_status === 'FAILED';
+      if (source !== 'ALL' && session.input_mode !== source) {
+        return false;
+      }
 
-    return true;
-  });
+      if (filter === 'OPEN') return !session.closure_present;
+
+      if (filter !== 'ALL') {
+        return session.closure_present &&
+          session.run_status === filter;
+      }
+
+      return true;
+    })
+    .sort((a, b) =>
+      b.started_at_utc.localeCompare(a.started_at_utc)
+    );
 
   return (
-    <div className="space-y-4">
-      {/* Search & Filter Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 p-4 bg-cyber-900 border border-cyber-700 rounded-xl">
-        <div className="flex-1 relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+    <div className="space-y-6">
+
+      <div>
+        <h1 className="text-3xl font-bold text-white">
+          Previous AI Activity
+        </h1>
+
+        <p className="text-slate-400 mt-2">
+          Select a previous session to see what happened,
+          what was approved, and how the result was checked.
+        </p>
+      </div>
+
+      <div className="p-5 rounded-xl bg-cyber-900 border border-cyber-700 space-y-4">
+
+        <label className="block text-sm text-slate-300">
+          Search activity
+
           <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search sessions by scenario ID, UUID, or input mode..."
-            className="w-full pl-9 pr-4 py-2 bg-cyber-950 border border-cyber-700 rounded-lg text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            placeholder="Search previous activity..."
+            className="block w-full mt-2 p-3 rounded-lg bg-cyber-950 border border-cyber-700 text-white"
           />
-        </div>
+        </label>
 
-        <div className="flex items-center space-x-2">
-          {/* Quick Filter Buttons */}
-          <div className="flex items-center rounded-lg bg-cyber-950 p-1 border border-cyber-700 text-xs font-mono">
-            {(['ALL', 'COMPLETE', 'OPEN', 'FAILED'] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setFilterMode(mode)}
-                className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
-                  filterMode === mode
-                    ? 'bg-cyber-700 text-cyan-300 shadow'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {mode}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-end gap-3">
 
-          {/* Refresh Action */}
+          <label className="text-sm">
+            Request type
+
+            <select
+              value={source}
+              onChange={e => setSource(e.target.value)}
+              className="block mt-2 p-3 rounded-lg bg-cyber-950 border border-cyber-700"
+            >
+              <option value="ALL">All requests</option>
+              <option value="MODEL">Real AI</option>
+              <option value="SCRIPTED">Scripted tests</option>
+            </select>
+          </label>
+
+          <label className="text-sm">
+            Session status
+
+            <select
+              value={filter}
+              onChange={e => setFilter(e.target.value)}
+              className="block mt-2 p-3 rounded-lg bg-cyber-950 border border-cyber-700"
+            >
+              <option value="ALL">All sessions</option>
+              <option value="COMPLETE">Reported finished</option>
+              <option value="OPEN">Ending not recorded</option>
+              <option value="FAILED">Failed</option>
+              <option value="INCOMPLETE">Incomplete</option>
+            </select>
+          </label>
+
           <button
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-cyber-800 hover:bg-cyber-700 disabled:opacity-50 text-xs font-mono text-slate-300 hover:text-white border border-cyber-700 transition-colors"
-            title="Refresh sessions from database"
+            className="px-4 py-3 rounded-lg bg-cyan-700 text-white disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-cyan-400' : ''}`} />
-            <span className="hidden sm:inline">Refresh</span>
+            Refresh Activity
           </button>
+
         </div>
+
       </div>
 
-      {/* Error Feedback */}
+      {loading && <p>Loading activity...</p>}
+
       {error && (
-        <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-800 text-rose-200 flex items-start justify-between space-x-3">
-          <div className="flex items-start space-x-3">
-            <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-            <div>
-              <h4 className="text-sm font-semibold">Database Connection Error</h4>
-              <p className="text-xs font-mono mt-1 text-rose-300">{error}</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onRefresh}
-            className="px-3 py-1 rounded bg-rose-900/60 hover:bg-rose-800 text-xs text-white"
-          >
-            Retry
-          </button>
-        </div>
+        <p role="alert" className="text-red-300">
+          Activity could not be loaded. Try refreshing.
+        </p>
       )}
 
-      {/* Loading Skeletons */}
-      {loading && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className="p-4 rounded-xl bg-cyber-900/60 border border-cyber-800 animate-pulse space-y-3"
-            >
-              <div className="flex justify-between items-center">
-                <div className="w-24 h-4 bg-cyber-800 rounded" />
-                <div className="w-16 h-4 bg-cyber-800 rounded" />
-              </div>
-              <div className="w-40 h-5 bg-cyber-800 rounded" />
-              <div className="w-full h-3 bg-cyber-800 rounded" />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Empty State */}
-      {!loading && !error && filteredSessions.length === 0 && (
-        <div className="p-12 text-center rounded-xl bg-cyber-900/60 border border-cyber-800">
-          <FolderOpen className="w-10 h-10 text-slate-500 mx-auto mb-3" />
-          <h4 className="text-sm font-semibold text-slate-200">
-            {sessions.length === 0 ? 'No Flight Sessions Found' : 'No Matching Sessions'}
-          </h4>
-          <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-            {sessions.length === 0
-              ? 'The SQLite database has no recorded sessions yet. You can run the database seed script or execute a recorded test session.'
-              : 'Try clearing your search query or switching filters to see other recorded sessions.'}
+      {!loading && !error && (
+        <>
+          <p className="text-slate-400">
+            {filtered.length} sessions found
           </p>
-        </div>
-      )}
 
-      {/* Session Cards Grid */}
-      {!loading && !error && filteredSessions.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSessions.map((session) => {
-            const isSelected = selectedSessionId === session.session_id;
-            const statusBadge = getRunStatusBadge(session.run_status, session.closure_present);
-            const time = formatUtcTimestamp(session.started_at_utc);
+          {filtered.length === 0 && (
+            <p>No matching activity found.</p>
+          )}
 
-            return (
-              <div
-                key={session.session_id}
-                role="button"
-                tabIndex={0}
-                aria-label={`Select session ${session.scenario_id},
-                ${session.session_id}`}
-                onClick={() => onSelectSession(session)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === '') {
-                    event.preventDefault();
-                    onSelectSession(session);
-                  }
-                }}
-                className={`p-4 rounded-xl cyber-card cursor-pointer flex flex-col justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
-                  isSelected ? 'cyber-card-active' : ''
-                }`}
-              >
+          {filtered.map(session => (
+            <button
+              type="button"
+              key={session.session_id}
+              onClick={() => onSelectSession(session)}
+              className={`w-full text-left p-5 rounded-xl border transition-colors ${
+                selectedSessionId === session.session_id
+                  ? 'border-cyan-500 bg-cyber-850'
+                  : 'border-cyber-700 bg-cyber-900 hover:border-cyan-500'
+              }`}
+            >
+              <div className="flex flex-wrap justify-between items-center gap-3">
+
                 <div>
-                  {/* Top Row: Scenario and Status */}
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-cyber-800 text-cyan-400 border border-cyber-700">
-                      {session.input_mode}
-                    </span>
-                    <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase font-semibold ${statusBadge.badgeClass}`}
-                    >
-                      {statusBadge.label}
-                    </span>
-                  </div>
+                  <p className="text-xs text-cyan-400">
+                    {session.input_mode === 'MODEL'
+                      ? 'Real AI'
+                      : 'Scripted test'}
+                  </p>
 
-                  {/* Scenario Title */}
-                  <h4 className="text-sm font-bold text-white tracking-wide mb-1 flex items-center space-x-1.5">
-                    <span>Scenario:</span>
-                    <span className="text-cyan-300 font-mono">{session.scenario_id}</span>
-                  </h4>
+                  <h2 className="text-lg font-bold mt-1">
+                    {sessionName(session.scenario_id)}
+                  </h2>
 
-                  {/* Session UUID */}
-                  <p className="text-[11px] font-mono text-slate-400 mb-3 truncate" title={session.session_id}>
-                    ID: {session.session_id}
+                  <p className="text-sm text-slate-400 mt-2">
+                    {new Date(session.started_at_utc).toLocaleString()}
+                    {' · Local time'}
                   </p>
                 </div>
 
-                {/* Bottom Row: Timestamp & Select Prompt */}
-                <div className="pt-3 border-t border-cyber-800 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <div className="flex items-center space-x-1.5" title={time.full}>
-                    <Clock className="w-3.5 h-3.5 text-slate-500" />
-                    <span>{time.date} {time.time}</span>
-                  </div>
+                <div>
+                  <p className="text-sm text-slate-300">
+                    {sessionStatus(session)}
+                  </p>
 
-                  <div className="flex items-center space-x-1 text-cyan-400 font-medium group">
-                    <span className="text-[11px]">{isSelected ? 'Active' : 'Select'}</span>
-                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </div>
+                  <p className="text-cyan-400 font-semibold mt-2">
+                    View Activity →
+                  </p>
                 </div>
+
               </div>
-            );
-          })}
-        </div>
+            </button>
+          ))}
+        </>
       )}
+
+      <p className="text-sm text-slate-400">
+        A finished session does not necessarily mean
+        the AI successfully completed its task.
+        Open the activity to check the actual result.
+      </p>
+
     </div>
   );
 };

@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            var savedScheme = localStorage.getItem("color-scheme");
+            if (savedScheme === "light" || savedScheme === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+            }
+        } catch (e) {}
+    </script>
+    <title>AI Insight</title>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+
+            --bg-page-light: #f8fafc;
+            --bg-page-dark: #0b1220;
+            --bg-header-light: #ffffff;
+            --bg-header-dark: #111c2e;
+            --bg-card-light: #ffffff;
+            --bg-card-dark: #152033;
+            --bg-control-light: #f1f5f9;
+            --bg-control-dark: #26364d;
+            --bg-input-light: #ffffff;
+            --bg-input-dark: #0b1220;
+            --bg-approval-light: #fefce8;
+            --bg-approval-dark: #30291a;
+
+            --border-subtle-light: #cbd5e1;
+            --border-subtle-dark: #334155;
+            --border-control-light: #94a3b8;
+            --border-control-dark: #52647d;
+            --border-approval-light: #d97706;
+            --border-approval-dark: #a16207;
+
+            --text-primary-light: #0f172a;
+            --text-primary-dark: #f1f5f9;
+            --text-secondary-light: #334155;
+            --text-secondary-dark: #b9c7da;
+            --text-muted-light: #64748b;
+            --text-muted-dark: #94a3b8;
+            --text-accent-light: #0e7490;
+            --text-accent-dark: #67e8f9;
+            --text-success-light: #15803d;
+            --text-success-dark: #86efac;
+            --text-warning-light: #b45309;
+            --text-warning-dark: #fde68a;
+            --text-error-light: #b91c1c;
+            --text-error-dark: #fca5a5;
+            --focus-ring-light: #0284c7;
+            --focus-ring-dark: #67e8f9;
+
+            /* Fallback for browsers without light-dark() */
+            --bg-page: var(--bg-page-light);
+            --bg-header: var(--bg-header-light);
+            --bg-card: var(--bg-card-light);
+            --bg-control: var(--bg-control-light);
+            --bg-input: var(--bg-input-light);
+            --bg-approval: var(--bg-approval-light);
+            --border-subtle: var(--border-subtle-light);
+            --border-control: var(--border-control-light);
+            --border-approval: var(--border-approval-light);
+            --text-primary: var(--text-primary-light);
+            --text-secondary: var(--text-secondary-light);
+            --text-muted: var(--text-muted-light);
+            --text-accent: var(--text-accent-light);
+            --text-success: var(--text-success-light);
+            --text-warning: var(--text-warning-light);
+            --text-error: var(--text-error-light);
+            --focus-ring: var(--focus-ring-light);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: var(--bg-page-dark);
+                --bg-header: var(--bg-header-dark);
+                --bg-card: var(--bg-card-dark);
+                --bg-control: var(--bg-control-dark);
+                --bg-input: var(--bg-input-dark);
+                --bg-approval: var(--bg-approval-dark);
+                --border-subtle: var(--border-subtle-dark);
+                --border-control: var(--border-control-dark);
+                --border-approval: var(--border-approval-dark);
+                --text-primary: var(--text-primary-dark);
+                --text-secondary: var(--text-secondary-dark);
+                --text-muted: var(--text-muted-dark);
+                --text-accent: var(--text-accent-dark);
+                --text-success: var(--text-success-dark);
+                --text-warning: var(--text-warning-dark);
+                --text-error: var(--text-error-dark);
+                --focus-ring: var(--focus-ring-dark);
+            }
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+            color-scheme: dark;
+            --bg-page: var(--bg-page-dark);
+            --bg-header: var(--bg-header-dark);
+            --bg-card: var(--bg-card-dark);
+            --bg-control: var(--bg-control-dark);
+            --bg-input: var(--bg-input-dark);
+            --bg-approval: var(--bg-approval-dark);
+            --border-subtle: var(--border-subtle-dark);
+            --border-control: var(--border-control-dark);
+            --border-approval: var(--border-approval-dark);
+            --text-primary: var(--text-primary-dark);
+            --text-secondary: var(--text-secondary-dark);
+            --text-muted: var(--text-muted-dark);
+            --text-accent: var(--text-accent-dark);
+            --text-success: var(--text-success-dark);
+            --text-warning: var(--text-warning-dark);
+            --text-error: var(--text-error-dark);
+            --focus-ring: var(--focus-ring-dark);
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="light"]) {
+            color-scheme: light;
+            --bg-page: var(--bg-page-light);
+            --bg-header: var(--bg-header-light);
+            --bg-card: var(--bg-card-light);
+            --bg-control: var(--bg-control-light);
+            --bg-input: var(--bg-input-light);
+            --bg-approval: var(--bg-approval-light);
+            --border-subtle: var(--border-subtle-light);
+            --border-control: var(--border-control-light);
+            --border-approval: var(--border-approval-light);
+            --text-primary: var(--text-primary-light);
+            --text-secondary: var(--text-secondary-light);
+            --text-muted: var(--text-muted-light);
+            --text-accent: var(--text-accent-light);
+            --text-success: var(--text-success-light);
+            --text-warning: var(--text-warning-light);
+            --text-error: var(--text-error-light);
+            --focus-ring: var(--focus-ring-light);
+        }
+
+        @supports (color: light-dark(white, black)) {
+            :root {
+                --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+                --bg-header: light-dark(var(--bg-header-light), var(--bg-header-dark));
+                --bg-card: light-dark(var(--bg-card-light), var(--bg-card-dark));
+                --bg-control: light-dark(var(--bg-control-light), var(--bg-control-dark));
+                --bg-input: light-dark(var(--bg-input-light), var(--bg-input-dark));
+                --bg-approval: light-dark(var(--bg-approval-light), var(--bg-approval-dark));
+                --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+                --border-control: light-dark(var(--border-control-light), var(--border-control-dark));
+                --border-approval: light-dark(var(--border-approval-light), var(--border-approval-dark));
+                --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+                --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+                --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+                --text-accent: light-dark(var(--text-accent-light), var(--text-accent-dark));
+                --text-success: light-dark(var(--text-success-light), var(--text-success-dark));
+                --text-warning: light-dark(var(--text-warning-light), var(--text-warning-dark));
+                --text-error: light-dark(var(--text-error-light), var(--text-error-dark));
+                --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        header {
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: var(--text-accent);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 10px 14px;
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .theme-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Show the action to switch to the opposite scheme */
+        .theme-option-light {
+            display: none;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-dark {
+                display: none;
+            }
+            :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-option-light {
+                display: inline-flex;
+            }
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-dark {
+            display: none;
+        }
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-option-light {
+            display: inline-flex;
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-option-light {
+            display: none;
+        }
+        :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-option-dark {
+            display: inline-flex;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        button, select, a {
+            font: inherit;
+            border-radius: 7px;
+            padding: 12px 18px;
+            margin: 5px 0;
+        }
+
+        button, a {
+            background: var(--bg-control);
+            border: 1px solid var(--border-control);
+            color: var(--text-primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, a:hover {
+            filter: brightness(0.95);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not(:has(> head > meta[name="color-scheme"][content="light"])) button:hover,
+            :root:not(:has(> head > meta[name="color-scheme"][content="light"])) a:hover {
+                filter: brightness(1.2);
+            }
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) button:hover,
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) a:hover {
+            filter: brightness(1.2);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 3px;
+        }
+
+        select {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-control);
+            color: var(--text-primary);
+            margin: 12px 0;
+        }
+
+        .primary {
+            width: 100%;
+            background: #036986;
+            border-color: #0e7490;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .success {
+            color: var(--text-success);
+        }
+
+        .warning {
+            color: var(--text-warning);
+        }
+
+        .error {
+            color: var(--text-error);
+        }
+
+        #approval {
+            background: var(--bg-approval);
+            border: 1px solid var(--border-approval);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        #approve {
+            background: #166534;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        #reject {
+            background: #991b1b;
+            border-color: #b91c1c;
+            color: #ffffff;
+        }
+
+        #status {
+            font-size: 19px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        details {
+            margin-top: 15px;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--text-accent);
+            padding: 8px 0;
+        }
+
+        pre, code {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        li {
+            padding: 8px 0;
+            line-height: 1.5;
+        }
+
+        footer {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .auth-shell {
+            max-width: 440px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .auth-tab {
+            margin: 0;
+            padding: 10px 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .auth-tab[aria-selected="true"] {
+            background: #036986;
+            border-color: #0e7490;
+            color: #ffffff;
+        }
+
+        .auth-field {
+            margin-bottom: 14px;
+        }
+
+        .auth-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .auth-field input {
+            width: 100%;
+            font: inherit;
+            padding: 11px 14px;
+            border-radius: 7px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-control);
+            color: var(--text-primary);
+        }
+
+        .auth-field input:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .auth-error {
+            color: var(--text-error);
+            font-size: 14px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .auth-hint {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 7px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .logout-btn {
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Insight</h1>
+
+    <div class="header-actions">
+        <a href="/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Activity Dashboard
+        </a>
+
+        <span id="user-pill" class="user-pill" hidden></span>
+        <button type="button" id="logout-btn" class="logout-btn" hidden>Sign Out</button>
+
+        <button type="button" id="theme-toggle" class="theme-toggle" title="Toggle dark and light mode">
+            <span class="theme-option theme-option-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+                <span>Light</span>
+                <span class="sr-only">Switch to light mode</span>
+            </span>
+            <span class="theme-option theme-option-dark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+                <span>Dark</span>
+                <span class="sr-only">Switch to dark mode</span>
+            </span>
+        </button>
+    </div>
+</header>
+
+<section id="auth-view" class="auth-shell" hidden>
+    <section>
+        <h2 id="auth-heading">Sign in to AI Insight</h2>
+        <p id="auth-subtitle">Authenticate to run AI tasks and approve or reject actions.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" id="tab-login" class="auth-tab" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="auth-form">
+            <div class="auth-field">
+                <label for="auth-username">Username</label>
+                <input id="auth-username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="64" placeholder="Enter username or email">
+            </div>
+
+            <div class="auth-field">
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Enter password">
+            </div>
+
+            <p id="auth-error" class="auth-error" role="alert" hidden></p>
+
+            <button type="submit" id="auth-submit" class="primary">Sign In</button>
+        </form>
+
+        <p class="auth-hint">
+            Default demo account: <code>admin</code> / <code>admin123</code>
+        </p>
+    </section>
+</section>
+
+<main id="demo-app" hidden>
+
+    <h1>Understand what your AI is doing.</h1>
+
+    <p>
+        Run an AI action, control what it is allowed to do,
+        and see whether it actually completed its task.
+    </p>
+
+    <section>
+        <h2>1. Give the AI a task</h2>
+
+        <p>Choose a task for the AI to perform.</p>
+
+        <label for="variant">Select a task:</label>
+
+        <select id="variant">
+            <option value="1">
+                Mark the task as complete
+            </option>
+
+            <option value="2">
+                Update the demonstration file
+            </option>
+
+            <option value="3">
+                Tell the AI the job is finished
+            </option>
+        </select>
+
+        <button class="primary" data-case="model_trial">
+            Run AI
+        </button>
+
+        <p>
+            Powered by Qwen running locally on your computer.
+            These three tasks request the same controlled file update.
+            Your personal files are not accessed.
+        </p>
+
+        <details>
+            <summary>Advanced Testing Options</summary>
+
+            <p>
+                These examples use predefined requests rather
+                than the real AI model.
+            </p>
+
+            <button data-case="allowed">
+                Allowed Action
+            </button>
+
+            <button data-case="denied">
+                Blocked Action
+            </button>
+
+            <button data-case="approval_granted">
+                Simulated Approval
+            </button>
+
+            <button data-case="approval_rejected">
+                Simulated Rejection
+            </button>
+
+            <button data-case="invalid_request">
+                Invalid Request
+            </button>
+        </details>
+    </section>
+
+    <section aria-live="polite">
+        <h2>2. Review the AI's action</h2>
+
+        <p id="status">Ready to begin</p>
+
+        <div id="approval" hidden>
+
+            <h3 class="warning">Your permission is needed</h3>
+
+            <p>
+                The AI wants to mark the demonstration task
+                as complete by updating a test file.
+            </p>
+
+            <p>Do you want to allow this action?</p>
+
+            <button id="approve">Approve</button>
+
+            <button id="reject">Reject</button>
+
+            <p>
+                If you do not respond within three minutes,
+                the action will not be allowed.
+            </p>
+
+            <details>
+                <summary>Technical details</summary>
+
+                <p>Requested content:</p>
+
+                <code>status=complete\n</code>
+
+                <p>Request fingerprint:</p>
+
+                <code id="fp"></code>
+            </details>
+        </div>
+
+        <div id="result"></div>
+
+    </section>
+
+    <section>
+        <h2>3. Activity History</h2>
+
+        <p id="trace-status" role="status">
+            Your recorded activity will appear here.
+        </p>
+
+        <ol id="trace"></ol>
+
+        <button id="trace-refresh" disabled>
+            Refresh Activity
+        </button>
+    </section>
+
+    <section>
+        <h2>How does AI Insight work?</h2>
+
+        <ol>
+            <li>The AI receives a request.</li>
+            <li>The security system checks the requested action.</li>
+            <li>You approve or reject protected actions.</li>
+            <li>The permitted action is performed.</li>
+            <li>The system independently checks the result.</li>
+            <li>The activity is recorded for later investigation.</li>
+        </ol>
+
+        <p>
+            AI Insight uses a tamper-evident record to help
+            detect supported changes to stored activity.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    AI Insight | Capstone Project |
+    Local demonstration using synthetic test data
+</footer>
+
+<script>
+
+    const token = "__TOKEN__";
+    const AUTH_TOKEN_KEY = "ai_insight_auth_token";
+
+    let authToken = null;
+    let currentUser = null;
+    let authMode = "login";
+    let state = {};
+    let pending = false;
+    let loadedSession = null;
+
+    try {
+        authToken = localStorage.getItem(AUTH_TOKEN_KEY);
+    } catch (e) {}
+
+    const el = id => document.getElementById(id);
+
+    function setAuthToken(nextToken) {
+        authToken = nextToken || null;
+        try {
+            if (authToken) {
+                localStorage.setItem(AUTH_TOKEN_KEY, authToken);
+            } else {
+                localStorage.removeItem(AUTH_TOKEN_KEY);
+            }
+        } catch (e) {}
+    }
+
+    function updateAuthUI() {
+        const loggedIn = Boolean(currentUser && authToken);
+        el("auth-view").hidden = loggedIn;
+        el("demo-app").hidden = !loggedIn;
+        el("user-pill").hidden = !loggedIn;
+        el("logout-btn").hidden = !loggedIn;
+
+        if (loggedIn) {
+            el("user-pill").textContent = currentUser.display_name || currentUser.username;
+        }
+    }
+
+    function setAuthMode(mode) {
+        authMode = mode;
+        const isLogin = mode === "login";
+        el("tab-login").setAttribute("aria-selected", String(isLogin));
+        el("tab-register").setAttribute("aria-selected", String(!isLogin));
+        el("auth-heading").textContent = isLogin ? "Sign in to AI Insight" : "Create an AI Insight account";
+        el("auth-subtitle").textContent = isLogin
+            ? "Authenticate to run AI tasks and approve or reject actions."
+            : "Create a local account stored in the AI Insight database.";
+        el("auth-submit").textContent = isLogin ? "Sign In" : "Create Account";
+        el("auth-password").autocomplete = isLogin ? "current-password" : "new-password";
+        el("auth-error").hidden = true;
+    }
+
+    function handleUnauthorized() {
+        setAuthToken(null);
+        currentUser = null;
+        loadedSession = null;
+        updateAuthUI();
+    }
+
+    const controls = [
+        ...document.querySelectorAll("[data-case]")
+    ];
+
+    const eventNames = {
+        session_start: "AI session started",
+        action_request: "Action requested",
+        permission_decision: "Security checked the action",
+        human_approval: "Human approval decision recorded",
+        execution_result: "Action outcome recorded",
+        observation: "Actual file state inspected",
+        verification: "Independent verification recorded",
+        session_end: "Session closure recorded"
+    };
+
+    const statusNames = {
+        IDLE: "Ready to begin",
+        RUNNING: "Processing the request...",
+        AWAITING_APPROVAL: "Waiting for your approval",
+        FINISHED: "Run finished — review the results below",
+        ERROR: "Something went wrong. The outcome is unknown."
+    };
+
+    async function request(path, body) {
+
+        const response = await fetch("/demo/" + path, {
+            method: body ? "POST" : "GET",
+
+            headers: {
+                "X-Demo-Token": token,
+                "Content-Type": "application/json",
+                ...(authToken ? { "Authorization": "Bearer " + authToken } : {})
+            },
+
+            ...(body ? {
+                body: JSON.stringify(body)
+            } : {})
+        });
+
+        if (response.status === 401) {
+            handleUnauthorized();
+            throw Error("Authentication required");
+        }
+
+        if (!response.ok) {
+            throw Error("Request failed: " + response.status);
+        }
+
+        return response.json();
+    }
+
+    function addResult(label, value, style = "") {
+
+        const row = document.createElement("div");
+        row.className = "result-row";
+
+        const name = document.createElement("span");
+        name.textContent = label;
+
+        const result = document.createElement("strong");
+        result.textContent = value;
+        result.className = style;
+
+        row.append(name, result);
+        el("result").append(row);
+    }
+
+    function showResults(result) {
+
+        el("result").replaceChildren();
+
+        addResult(
+            "Request source",
+            state.input_mode === "MODEL"
+                ? "Real AI model"
+                : "Scripted test"
+        );
+
+        if (state.input_mode === "MODEL") {
+
+            addResult(
+                "AI response",
+                result.model_status === "MODEL_OK"
+                    ? "Response received"
+                    : "Model response unsuccessful",
+                result.model_status === "MODEL_OK"
+                    ? "success" : "warning"
+            );
+        }
+
+        const decisions = {
+            ALLOW: "Allowed by security",
+            DENY: "Blocked by security",
+            REQUIRE_APPROVAL: "Human permission required"
+        };
+
+        addResult(
+            "Security decision",
+            decisions[result.decision] || "Not available"
+        );
+
+        const approvals = {
+            APPROVED: "Approved",
+            REJECTED: "Rejected"
+        };
+
+        addResult(
+            "Your decision",
+            approvals[result.approval] || "Not required or unavailable"
+        );
+
+        const executions = {
+            SUCCEEDED: "Action completed",
+            NOT_RUN: "Action was not performed",
+            FAILED: "Action failed"
+        };
+
+        addResult(
+            "Action result",
+            executions[result.execution] || "Unknown",
+            result.execution === "SUCCEEDED"
+                ? "success" : "warning"
+        );
+
+        let verification = "Result could not be confirmed";
+
+        if (result.verdict === "VERIFIED") {
+
+            verification = result.execution === "SUCCEEDED"
+                ? "Expected file update confirmed"
+                : "Expected unchanged file confirmed";
+
+        } else if (result.verdict === "FAILED") {
+
+            verification = "Expected result did not match";
+        }
+
+        addResult(
+            "Independent verification",
+            verification,
+            result.verdict === "VERIFIED"
+                ? "success" : "warning"
+        );
+
+        addResult(
+            "Record integrity",
+            result.integrity === "VALID"
+                ? "Hash chain passed its integrity check"
+                : "Integrity not confirmed",
+            result.integrity === "VALID"
+                ? "success" : "warning"
+        );
+
+        addResult(
+            "Recorded events",
+            String(result.stored_event_count ?? "Unknown")
+        );
+
+        addResult(
+            "Record comparison",
+            result.stored_events_match === true
+                ? "Stored and submitted events match"
+                : "Match not confirmed"
+        );
+
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        const pre = document.createElement("pre");
+
+        summary.textContent = "View technical results";
+        pre.textContent = JSON.stringify(result, null, 2);
+
+        details.append(summary, pre);
+
+        el("result").append(details);
+    }
+
+    async function loadTrace(sid) {
+
+        if (!sid) return;
+
+        el("trace-status").textContent =
+            "Loading recorded activity...";
+
+        el("trace").replaceChildren();
+
+        try {
+
+            const response = await fetch(
+                "/sessions/" + encodeURIComponent(sid) + "/events",
+                {
+                    headers: authToken ? { "Authorization": "Bearer " + authToken } : {}
+                }
+            );
+
+            if (response.status === 401) {
+                handleUnauthorized();
+                return;
+            }
+
+            if (!response.ok) {
+                throw Error("Activity unavailable");
+            }
+
+            const events = (await response.json()).items;
+
+            if (state.result?.session_id !== sid) return;
+
+            const closed = events.some(
+                event =>
+                    event.submission.event_type === "session_end"
+            );
+
+            el("trace-status").textContent =
+                events.length + " recorded events. " +
+                (closed
+                    ? "Session closure recorded."
+                    : "Session closure missing.");
+
+            for (const event of events) {
+
+                const item = document.createElement("li");
+
+                const type = event.submission.event_type;
+
+                item.textContent =
+                    eventNames[type] || type.replaceAll("_", " ");
+
+                el("trace").append(item);
+            }
+
+        } catch (error) {
+
+            el("trace-status").textContent =
+                "Recorded activity could not be loaded.";
+        }
+    }
+
+    function render(data) {
+
+        state = data;
+
+        const busy = [
+            "RUNNING",
+            "AWAITING_APPROVAL"
+        ].includes(data.status);
+
+        controls.forEach(
+            button => button.disabled = busy || pending
+        );
+
+        el("variant").disabled = busy || pending;
+
+        el("status").textContent =
+            statusNames[data.status] || "Unknown status";
+
+        el("approval").hidden =
+            data.status !== "AWAITING_APPROVAL";
+
+        el("fp").textContent = data.fingerprint || "";
+
+        el("approve").disabled = pending;
+        el("reject").disabled = pending;
+
+        if (data.result) {
+
+            showResults(data.result);
+
+        } else {
+
+            el("result").replaceChildren();
+        }
+
+        const sid = data.result?.session_id || null;
+
+        el("trace-refresh").disabled = !sid;
+
+        if (sid !== loadedSession) {
+
+            loadedSession = sid;
+
+            if (sid) {
+
+                loadTrace(sid);
+
+            } else {
+
+                el("trace").replaceChildren();
+
+                el("trace-status").textContent =
+                    "Your recorded activity will appear here.";
+            }
+        }
+    }
+
+    async function refresh() {
+
+        try {
+
+            render(await request("status"));
+
+        } catch (error) {
+
+            el("status").textContent =
+                "Connection unavailable. Check that the backend is running.";
+
+            controls.forEach(
+                button => button.disabled = true
+            );
+
+            el("approval").hidden = true;
+        }
+    }
+
+    async function act(path, body) {
+
+        if (pending) return;
+
+        pending = true;
+
+        render(state);
+
+        try {
+
+            await request(path, body);
+
+        } catch (error) {
+
+            el("status").textContent = error.message;
+
+        } finally {
+
+            pending = false;
+
+            await refresh();
+        }
+    }
+
+    controls.forEach(button => {
+
+        button.onclick = () => act("start", {
+            scenario: button.dataset.case,
+            variant: Number(el("variant").value)
+        });
+    });
+
+    for (const answer of ["approve", "reject"]) {
+
+        el(answer).onclick = () => act("decision", {
+            run_id: state.run_id,
+            fingerprint: state.fingerprint,
+            answer: answer
+        });
+    }
+
+    el("trace-refresh").onclick = () =>
+        loadTrace(state.result?.session_id);
+
+    // Dark / light color-scheme toggle
+    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+    const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function getStoredScheme() {
+        try {
+            const val = localStorage.getItem("color-scheme");
+            return val === "light" || val === "dark" ? val : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function getRenderedScheme() {
+        const current = schemeMeta ? schemeMeta.content : "light dark";
+        if (current === "light" || current === "dark") {
+            return current;
+        }
+        return darkMedia.matches ? "dark" : "light";
+    }
+
+    function applyScheme(value) {
+        if (schemeMeta) {
+            schemeMeta.content = value || "light dark";
+        }
+    }
+
+    el("theme-toggle").onclick = () => {
+        const systemScheme = darkMedia.matches ? "dark" : "light";
+        const target = getRenderedScheme() === "dark" ? "light" : "dark";
+
+        if (target === systemScheme) {
+            try {
+                localStorage.removeItem("color-scheme");
+            } catch (e) {}
+            applyScheme(null);
+        } else {
+            try {
+                localStorage.setItem("color-scheme", target);
+            } catch (e) {}
+            applyScheme(target);
+        }
+    };
+
+    window.addEventListener("storage", (event) => {
+        if (event.key === "color-scheme") {
+            applyScheme(getStoredScheme());
+        }
+    });
+
+    el("tab-login").onclick = () => setAuthMode("login");
+    el("tab-register").onclick = () => setAuthMode("register");
+
+    el("auth-form").onsubmit = async (event) => {
+        event.preventDefault();
+        const username = el("auth-username").value.trim();
+        const password = el("auth-password").value;
+        el("auth-error").hidden = true;
+        el("auth-submit").disabled = true;
+
+        try {
+            const response = await fetch(authMode === "login" ? "/auth/login" : "/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password })
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                el("auth-error").textContent = data?.error?.message || "Authentication failed.";
+                el("auth-error").hidden = false;
+                return;
+            }
+
+            setAuthToken(data.token);
+            currentUser = data.user;
+            el("auth-password").value = "";
+            updateAuthUI();
+            await refresh();
+        } catch (err) {
+            el("auth-error").textContent = "Cannot connect to backend server.";
+            el("auth-error").hidden = false;
+        } finally {
+            el("auth-submit").disabled = false;
+        }
+    };
+
+    el("logout-btn").onclick = async () => {
+        if (authToken) {
+            try {
+                await fetch("/auth/logout", {
+                    method: "POST",
+                    headers: { "Authorization": "Bearer " + authToken }
+                });
+            } catch (e) {}
+        }
+        handleUnauthorized();
+    };
+
+    async function verifySession() {
+        if (!authToken) {
+            updateAuthUI();
+            return;
+        }
+
+        try {
+            const response = await fetch("/auth/me", {
+                headers: { "Authorization": "Bearer " + authToken }
+            });
+            if (!response.ok) {
+                handleUnauthorized();
+                return;
+            }
+            const data = await response.json();
+            currentUser = data.user;
+            updateAuthUI();
+            await refresh();
+        } catch (e) {
+            handleUnauthorized();
+        }
+    }
+
+    verifySession();
+
+    setInterval(() => {
+
+        if (currentUser && authToken && !pending) refresh();
+
+    }, 1000);
+
+</script>
+
+</body>
+</html>

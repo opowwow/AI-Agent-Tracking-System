@@ -2,47 +2,232 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light dark;
+
+  /* Light mode cyber surface tokens (RGB triples for Tailwind alpha modifiers) */
+  --cyber-950: 248 250 252;
+  --cyber-900: 255 255 255;
+  --cyber-850: 241 245 249;
+  --cyber-800: 226 232 240;
+  --cyber-750: 203 213 225;
+  --cyber-700: 203 213 225;
+  --cyber-600: 148 163 184;
+  --cyber-500: 100 116 139;
+
+  --body-bg-light: #f8fafc;
+  --body-bg-dark: #070a0f;
+  --body-text-light: #0f172a;
+  --body-text-dark: #e2e8f0;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #0d131d;
+  --card-border-light: #cbd5e1;
+  --card-border-dark: #1e2d44;
+  --card-border-hover-light: #94a3b8;
+  --card-border-hover-dark: #2c3e5d;
+  --card-shadow-light: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+  --card-shadow-dark: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  --focus-ring-light: #0284c7;
+  --focus-ring-dark: #67e8f9;
+  --scrollbar-track-light: #f1f5f9;
+  --scrollbar-track-dark: #0d131d;
+  --scrollbar-thumb-light: #94a3b8;
+  --scrollbar-thumb-dark: #1e2d44;
+
+  --body-bg: var(--body-bg-light);
+  --body-text: var(--body-text-light);
+  --card-bg: var(--card-bg-light);
+  --card-border: var(--card-border-light);
+  --card-border-hover: var(--card-border-hover-light);
+  --card-shadow: var(--card-shadow-light);
+  --focus-ring: var(--focus-ring-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cyber-950: 7 10 15;
+    --cyber-900: 13 19 29;
+    --cyber-850: 17 24 39;
+    --cyber-800: 22 32 50;
+    --cyber-750: 30 45 68;
+    --cyber-700: 30 45 68;
+    --cyber-600: 44 62 93;
+    --cyber-500: 61 84 123;
+
+    --body-bg: var(--body-bg-dark);
+    --body-text: var(--body-text-dark);
+    --card-bg: var(--card-bg-dark);
+    --card-border: var(--card-border-dark);
+    --card-border-hover: var(--card-border-hover-dark);
+    --card-shadow: var(--card-shadow-dark);
+    --focus-ring: var(--focus-ring-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --cyber-950: 7 10 15;
+  --cyber-900: 13 19 29;
+  --cyber-850: 17 24 39;
+  --cyber-800: 22 32 50;
+  --cyber-750: 30 45 68;
+  --cyber-700: 30 45 68;
+  --cyber-600: 44 62 93;
+  --cyber-500: 61 84 123;
+
+  --body-bg: var(--body-bg-dark);
+  --body-text: var(--body-text-dark);
+  --card-bg: var(--card-bg-dark);
+  --card-border: var(--card-border-dark);
+  --card-border-hover: var(--card-border-hover-dark);
+  --card-shadow: var(--card-shadow-dark);
+  --focus-ring: var(--focus-ring-dark);
+  --scrollbar-track: var(--scrollbar-track-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --cyber-950: 248 250 252;
+  --cyber-900: 255 255 255;
+  --cyber-850: 241 245 249;
+  --cyber-800: 226 232 240;
+  --cyber-750: 203 213 225;
+  --cyber-700: 203 213 225;
+  --cyber-600: 148 163 184;
+  --cyber-500: 100 116 139;
+
+  --body-bg: var(--body-bg-light);
+  --body-text: var(--body-text-light);
+  --card-bg: var(--card-bg-light);
+  --card-border: var(--card-border-light);
+  --card-border-hover: var(--card-border-hover-light);
+  --card-shadow: var(--card-shadow-light);
+  --focus-ring: var(--focus-ring-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --body-bg: light-dark(var(--body-bg-light), var(--body-bg-dark));
+    --body-text: light-dark(var(--body-text-light), var(--body-text-dark));
+    --card-bg: light-dark(var(--card-bg-light), var(--card-bg-dark));
+    --card-border: light-dark(
+      var(--card-border-light),
+      var(--card-border-dark)
+    );
+    --card-border-hover: light-dark(
+      var(--card-border-hover-light),
+      var(--card-border-hover-dark)
+    );
+    --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+    --scrollbar-track: light-dark(
+      var(--scrollbar-track-light),
+      var(--scrollbar-track-dark)
+    );
+    --scrollbar-thumb: light-dark(
+      var(--scrollbar-thumb-light),
+      var(--scrollbar-thumb-dark)
+    );
+  }
+}
+
 @layer base {
   body {
-    background-color: #070a0f;
-    color: #e2e8f0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--body-bg);
+    color: var(--body-text);
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
   }
 
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+  code,
+  pre,
+  .font-mono {
+    font-family:
+      "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
   }
 }
 
-/* Custom cyber scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Legacy scrollbar fallback for browsers without scrollbar-color */
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: #0d131d;
+/* Theme toggle button option visibility */
+
+.theme-option-light {
+  display: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #1e2d44;
-  border-radius: 3px;
+.theme-option-dark {
+  display: inline-flex;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #2c3e5d;
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .theme-option-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+    .theme-option-light {
+    display: inline-flex;
+  }
 }
 
-/* Cyber card glow effects */
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .theme-option-dark {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"])
+  .theme-option-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .theme-option-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .theme-option-dark {
+  display: inline-flex;
+}
+
+/* Dashboard cards */
+
 .cyber-card {
-  background: #0d131d;
-  border: 1px solid #1e2d44;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cyber-card:hover {
-  border-color: #2c3e5d;
+  border-color: var(--card-border-hover);
 }
 
 .cyber-card-active {
@@ -51,13 +236,615 @@
 }
 
 .cyber-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .hash-preview {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", monospace;
   letter-spacing: -0.025em;
+}
+
+/* Final presentation readability */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Use a normal font for regular interface text */
+
+.font-mono:not(pre):not(code):not(.hash-preview) {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Increase the size of smaller text */
+
+.text-xs {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.text-sm {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+[class~="text-[11px]"] {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+[class~="text-[10px]"],
+[class~="text-[9px]"] {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Improve text contrast in dark mode */
+
+.text-slate-500 {
+  color: #a8b8cc;
+}
+
+.text-slate-400 {
+  color: #bdcadd;
+}
+
+/* Light-mode text, badge, hover, and surface contrast adaptations */
+
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-white:not(.bg-cyan-700):not(.bg-cyan-600):not(.bg-emerald-600):not(
+      .bg-emerald-700
+    ):not(.bg-rose-600):not(.bg-rose-700):not(.bg-indigo-600),
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-slate-100,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-slate-200 {
+    color: #0f172a;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:text-white:not(.bg-cyan-700):not(.bg-cyan-600):hover,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:text-slate-200:hover {
+    color: #0f172a;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:text-cyan-300:hover {
+    color: #0e7490;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-slate-300 {
+    color: #1e293b;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-slate-400 {
+    color: #475569;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-slate-500 {
+    color: #64748b;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-cyan-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-cyan-400 {
+    color: #0e7490;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-teal-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-teal-400 {
+    color: #0f766e;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-emerald-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-emerald-400 {
+    color: #047857;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-rose-200,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-rose-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-rose-400,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-red-300 {
+    color: #be123c;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-amber-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-amber-400 {
+    color: #b45309;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-violet-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-violet-400,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-purple-300 {
+    color: #6d28d9;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-indigo-400 {
+    color: #4338ca;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-blue-300,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .text-blue-400 {
+    color: #1d4ed8;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-cyan-950"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-cyan-900"] {
+    background-color: #ecfeff;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-cyan-800"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-cyan-700"] {
+    border-color: #67e8f9;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-emerald-950"] {
+    background-color: #ecfdf5;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-emerald-800"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-emerald-700"] {
+    border-color: #6ee7b7;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-rose-950"] {
+    background-color: #fff1f2;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-rose-800"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-rose-700"] {
+    border-color: #fda4af;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-amber-950"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-amber-900"] {
+    background-color: #fffbeb;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-amber-800"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-amber-700"] {
+    border-color: #fcd34d;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-violet-950"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-purple-900"] {
+    background-color: #f5f3ff;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-violet-800"] {
+    border-color: #c4b5fd;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-indigo-950"] {
+    background-color: #eef2ff;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-indigo-800"] {
+    border-color: #a5b4fc;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-teal-950"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-teal-900"] {
+    background-color: #f0fdfa;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-teal-800"] {
+    border-color: #5eead4;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-blue-950"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-blue-900"] {
+    background-color: #eff6ff;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-blue-800"] {
+    border-color: #93c5fd;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-slate-800"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="bg-slate-900"] {
+    background-color: #f1f5f9;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-slate-700"],
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    [class*="border-slate-800"] {
+    border-color: #cbd5e1;
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-black\/80 {
+    background-color: rgba(15, 23, 42, 0.45);
+  }
+
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-950,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-950\/70 {
+    background-color: #f8fafc;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-900,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-900\/90,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-900\/60 {
+    background-color: #ffffff;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-850,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-850\/80,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-850\/60,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-850\/50 {
+    background-color: #f1f5f9;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-800,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-800\/80 {
+    background-color: #e2e8f0;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-700,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .bg-cyber-700\/60 {
+    background-color: #dbeafe;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:bg-cyber-850:hover,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:bg-cyber-850\/60:hover {
+    background-color: #e2e8f0;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:bg-cyber-700:hover,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:bg-cyber-600:hover,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .hover\:bg-cyber-600\/60:hover {
+    background-color: #cbd5e1;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .border-cyber-800,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .border-cyber-800\/80,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .border-cyber-750,
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .border-cyber-700 {
+    border-color: #cbd5e1;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .border-cyber-600 {
+    border-color: #93c5fd;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .from-cyber-900 {
+    background-image: linear-gradient(to right, #ffffff, #f0f9ff, #ffffff);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .text-white:not(.bg-cyan-700):not(.bg-cyan-600):not(.bg-emerald-600):not(
+    .bg-emerald-700
+  ):not(.bg-rose-600):not(.bg-rose-700):not(.bg-indigo-600),
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-slate-100,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-slate-200 {
+  color: #0f172a;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:text-white:not(.bg-cyan-700):not(.bg-cyan-600):hover,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:text-slate-200:hover {
+  color: #0f172a;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:text-cyan-300:hover {
+  color: #0e7490;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-slate-300 {
+  color: #1e293b;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-slate-400 {
+  color: #475569;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-slate-500 {
+  color: #64748b;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-cyan-300,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-cyan-400 {
+  color: #0e7490;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-teal-300,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-teal-400 {
+  color: #0f766e;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .text-emerald-300,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .text-emerald-400 {
+  color: #047857;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-rose-200,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-rose-300,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-rose-400,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-red-300 {
+  color: #be123c;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-amber-300,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-amber-400 {
+  color: #b45309;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-violet-300,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-violet-400,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .text-purple-300 {
+  color: #6d28d9;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .text-indigo-400 {
+  color: #4338ca;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-blue-300,
+:root:has(> head > meta[name="color-scheme"][content="light"]) .text-blue-400 {
+  color: #1d4ed8;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-cyan-950"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-cyan-900"] {
+  background-color: #ecfeff;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-cyan-800"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-cyan-700"] {
+  border-color: #67e8f9;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-emerald-950"] {
+  background-color: #ecfdf5;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-emerald-800"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-emerald-700"] {
+  border-color: #6ee7b7;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-rose-950"] {
+  background-color: #fff1f2;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-rose-800"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-rose-700"] {
+  border-color: #fda4af;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-amber-950"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-amber-900"] {
+  background-color: #fffbeb;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-amber-800"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-amber-700"] {
+  border-color: #fcd34d;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-violet-950"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-purple-900"] {
+  background-color: #f5f3ff;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-violet-800"] {
+  border-color: #c4b5fd;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-indigo-950"] {
+  background-color: #eef2ff;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-indigo-800"] {
+  border-color: #a5b4fc;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-teal-950"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-teal-900"] {
+  background-color: #f0fdfa;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-teal-800"] {
+  border-color: #5eead4;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-blue-950"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-blue-900"] {
+  background-color: #eff6ff;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-blue-800"] {
+  border-color: #93c5fd;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-slate-800"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="bg-slate-900"] {
+  background-color: #f1f5f9;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-slate-700"],
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  [class*="border-slate-800"] {
+  border-color: #cbd5e1;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bg-black\/80 {
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bg-cyber-950,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-950\/70 {
+  background-color: #f8fafc;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bg-cyber-900,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-900\/90,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-900\/60 {
+  background-color: #ffffff;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bg-cyber-850,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-850\/80,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-850\/60,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-850\/50 {
+  background-color: #f1f5f9;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bg-cyber-800,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-800\/80 {
+  background-color: #e2e8f0;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .bg-cyber-700,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .bg-cyber-700\/60 {
+  background-color: #dbeafe;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:bg-cyber-850:hover,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:bg-cyber-850\/60:hover {
+  background-color: #e2e8f0;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:bg-cyber-700:hover,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:bg-cyber-600:hover,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .hover\:bg-cyber-600\/60:hover {
+  background-color: #cbd5e1;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .border-cyber-800,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .border-cyber-800\/80,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .border-cyber-750,
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .border-cyber-700 {
+  border-color: #cbd5e1;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"])
+  .border-cyber-600 {
+  border-color: #93c5fd;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .from-cyber-900 {
+  background-image: linear-gradient(to right, #ffffff, #f0f9ff, #ffffff);
+}
+
+/* Make navigation controls easier to use */
+
+header button,
+header a {
+  min-height: 36px;
+}
+
+/* Improve keyboard accessibility */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Preserve readable formatting for technical information */
+
+pre,
+code,
+.hash-preview {
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
 }
